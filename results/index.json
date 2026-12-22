@@ -2,8 +2,12 @@
   "v1_figure": "/workspace/results/v1_results.png",
   "v2_figure": "/workspace/results/v2_results.png",
   "v3_figure": "/workspace/results/v3_scaling.png",
+  "pleccative_cyclic_figure": "/workspace/results/pleccative_cyclic_results.png",
   "artifacts": [
     "index.json",
+    "pleccative_cyclic_results.png",
+    "pleccative_cyclic_summary.csv",
+    "pleccative_cyclic_summary.json",
     "v1_results.png",
     "v1_summary.csv",
     "v1_summary.json",

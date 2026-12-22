@@ -22,6 +22,7 @@ dev = ["pytest>=7.4"]
 afa-benchmark-v1 = "benchmarks.run_v1:main"
 afa-benchmark-v2 = "benchmarks.run_v2:main"
 afa-benchmark-v3 = "benchmarks.run_v3:main"
+afa-benchmark-pleccative = "benchmarks.run_pleccative_cyclic:main"
 afa-benchmark-all = "benchmarks.run_all:main"
 
 [tool.setuptools.packages.find]

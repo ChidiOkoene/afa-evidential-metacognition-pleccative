@@ -8,6 +8,13 @@ from afa_metacog.evidential import (
     simplex_to_cartesian,
 )
 from afa_metacog.cusum import CUSUMGate, EMAConflictGate, calibrated_delta, expected_conflict_rate
+from afa_metacog.pleccative import (
+    BranchingResult,
+    NaiveYRay,
+    PleccativeNumber,
+    TriadicPhasor,
+    ZeroHub,
+)
 
 __all__ = [
     "Opinion",
@@ -19,6 +26,11 @@ __all__ = [
     "EMAConflictGate",
     "calibrated_delta",
     "expected_conflict_rate",
+    "PleccativeNumber",
+    "ZeroHub",
+    "BranchingResult",
+    "TriadicPhasor",
+    "NaiveYRay",
 ]
 
 __version__ = "0.1.0"

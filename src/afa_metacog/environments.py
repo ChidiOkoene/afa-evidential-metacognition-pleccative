@@ -151,6 +151,41 @@ class StationaryEnv:
         return sample_reward(rng, self.prob(a))
 
 
+def make_cyclic_c3_schedule(
+    t_steps: int = 600,
+    flip_interval: int = 100,
+    p_good: float = 0.85,
+    p_next: float = 0.45,
+    p_prev: float = 0.15,
+    start_phase: int = 0,
+) -> List[Regime]:
+    """3-way cyclic / rock-paper-scissors regime schedule with exact C₃ symmetry.
+
+    Arms ``{0,1,2}`` sit 120° apart. Optimal phase advances ``0→1→2→0`` each
+    flip. Reward landscape is circulant: at phase ``φ``,
+
+    - arm ``φ``       → ``p_good`` (beats the environment),
+    - arm ``(φ+1)%3`` → ``p_next`` (neutral / decoy),
+    - arm ``(φ+2)%3`` → ``p_prev`` (loses to the environment).
+
+    This is the regime where a ``μ₃`` / Indicative-Zero router that rotates by
+    ``ω`` matches the generative process, unlike unstructured 1D bandits.
+    """
+    n_regimes = t_steps // flip_interval
+    regimes: List[Regime] = []
+    phase = int(start_phase) % 3
+    for _ in range(n_regimes):
+        probs = np.zeros(3, dtype=float)
+        probs[phase] = p_good
+        probs[(phase + 1) % 3] = p_next
+        probs[(phase + 2) % 3] = p_prev
+        regimes.append(
+            Regime(good=phase, ambig=[(phase + 1) % 3], probs=probs)
+        )
+        phase = (phase + 1) % 3
+    return regimes
+
+
 def recovery_time(correct_seq: np.ndarray, start: int, horizon: int, window: int = 10, thresh: float = 0.8) -> int:
     """First offset after a flip where rolling accuracy reaches ``thresh``."""
     for offset in range(horizon - window):

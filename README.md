@@ -5,6 +5,7 @@ Neurosymbolic metacognition prototype combining:
 1. **Subjective Logic / evidential `(b, d, u)` simplex** — 120° geometry with `b + d + u = 1`, treating uncertainty/neutrality as a first-class third epistemic axis.
 2. **Dempster–Shafer conflict gate** — conflict mass `K` at the simplex hub, with a **calibrated CUSUM** detector that separates silent regime flips from stationary observation noise.
 3. **Igbo *Afa*-inspired cyclic explorer** over `𝔽₂ⁿ` (XOR bit-flip algebra), paired with a 1D digital-twin readout (`Space → ℝ`).
+4. **Pleccative Arithmetic / Indicative Zero / Intentional Logic** — 3-ray Y-numbers with intentional `dest`, a routing hub at `0`, and the `μ₃` / Eisenstein lift `a + bω + cω²`.
 
 ## Quickstart
 
@@ -12,7 +13,7 @@ Neurosymbolic metacognition prototype combining:
 # Python >= 3.10
 pip install -e ".[dev]"
 
-# Unit tests
+# Unit tests (includes pleccative axiom suite)
 pytest
 
 # Full reproduction (writes publication plots + JSON/CSV under results/)
@@ -22,6 +23,7 @@ python -m benchmarks.run_all
 python -m benchmarks.run_v1
 python -m benchmarks.run_v2
 python -m benchmarks.run_v3
+python -m benchmarks.run_pleccative_cyclic
 ```
 
 Or with `uv`:
@@ -39,11 +41,12 @@ src/afa_metacog/
   evidential.py   # (b,d,u) opinions, Dempster K, 1D projection, simplex plot coords
   cusum.py        # Calibrated CUSUM + EMA conflict gates; δ = 2p(1-p) + margin
   explorer.py     # Flat F₂ⁿ XOR / rand-perm explorers + bit-factorized residual RLS agent
-  environments.py # Flat, Hamming-structured, linear match-fraction, stationary envs
+  environments.py # Flat, Hamming, linear, stationary, and C₃ cyclic schedules
   baselines.py    # ε-Greedy, UCB1, Sliding-Window UCB, Discounted TS
+  pleccative.py   # PleccativeNumber, ZeroHub, TriadicPhasor (μ₃), NaiveYRay
   metrics.py      # Summary helpers
-benchmarks/       # run_v1.py, run_v2.py, run_v3.py, run_all.py
-tests/            # simplex / K / XOR / CUSUM / reproducibility
+benchmarks/       # run_v1/v2/v3, run_pleccative_cyclic, run_all
+tests/            # simplex / K / XOR / CUSUM / pleccative axioms / reproducibility
 results/          # committed plots + JSON/CSV from the reproduction below
 ```
 
@@ -143,16 +146,16 @@ Flip interval scales as `max(150, 25n)` so O(n) methods have room while O(2ⁿ) 
 
 | n | States | Flat Acc % | Bit Acc % | Flat Rec | Bit Rec | DTS Acc % | SW-UCB Acc % |
 |--:|-------:|-----------:|----------:|---------:|--------:|----------:|-------------:|
-| 4 | 16 | 56.14 ± 2.03 | 29.19 ± 2.33 | 53.5 | **83.0** | 12.90 | 19.45 |
-| 6 | 64 | 13.64 ± 1.79 | 12.97 ± 1.06 | 126.4 | **98.4** | 1.90 | 1.54 |
-| 8 | 256 | 2.04 ± 0.65 | **5.28 ± 0.56** | 193.5 | **169.6** | 0.46 | 0.39 |
+| 4 | 16 | 53.44 | 30.84 | 54.5 | **83.8** | 12.62 | 18.84 |
+| 6 | 64 | 12.26 | 10.99 | 132.9 | **110.6** | 1.90 | 1.55 |
+| 8 | 256 | 3.43 | **4.92** | 198.0 | **166.5** | 0.42 | 0.38 |
 
 Findings:
 
-- **Credit-assignment fix works for scaling**: at `n=8` (full 256-state Afa space) bit-factorized **beats flat** on accuracy (5.28% vs 2.04%) and improves recovery (169.6 vs 193.5).
-- **Recovery advantage appears by `n=6`** (98.4 vs 126.4) even while accuracy is within SE of flat.
+- **Credit-assignment fix works for scaling**: at `n=8` (full 256-state Afa space) bit-factorized **beats flat** on accuracy (4.92% vs 3.43%) and improves recovery (166.5 vs 198.0).
+- **Recovery advantage appears by `n=6`** (110.6 vs 132.9) even while accuracy trails flat slightly.
 - At `n=4`, flat O(16) enumeration remains strongest on raw accuracy (expected when \(2^n\) is tiny); bit-factorized still **beats DTS and Sliding-Window UCB**.
-- Bit recovery grows much slower than flat as \(n: 4\to8\) (83 → 170 vs 53 → 193), consistent with O(n) vs O(2ⁿ) exploration after flips.
+- Bit recovery grows much slower than flat as \(n: 4\to8\) (84 → 167 vs 55 → 198), consistent with O(n) vs O(2ⁿ) exploration after flips.
 
 #### CUSUM phase diagram
 
@@ -176,6 +179,60 @@ Near-zero-FA operating regime (examples):
 
 1. **Bit-factorized scaling** — investigated bulk-credit, leave-one-out likelihood, pure contrastive probes, and residual RLS. Residual RLS + Hamming-ball-1 refine gave the best exact-match scaling under the linear match-fraction environment; single-bit contrastive probes alone are noise-limited at `n=8` (\(\Delta p = (1-2p)/n\)).
 2. **CUSUM calibration** — setting \(\delta\) from \(2p(1-p)\) (plus margin) and sweeping \(H\) yields a clean phase diagram with a wide near-zero-FA band at modest detection delay (~10–20 steps).
+
+## Pleccative Arithmetic, Indicative Zero, and Intentional Logic
+
+Three related structures live in `src/afa_metacog/pleccative.py`, with executable axiom checks in `tests/test_pleccative_algebra.py`.
+
+### `PleccativeNumber(arm, mag, dest='?')`
+
+A 3-ray Y-shaped number: `arm ∈ {'+', '-', '|'}`, `mag ≥ 0`, plus intentional destination `dest ∈ {'+', '-', '|', '?'}`.
+
+- `dest = '?'` — open / exploratory intention (does not pre-commit the end from the beginning).
+- Bound `dest ∈ {'+', '-', '|'}` — directional intention used by the hub when addition crosses zero.
+
+### Indicative Zero (`ZeroHub`)
+
+`0` is a **3-way routing hub**, not a scalar annihilator. When addition crosses zero (e.g. `-4 + 8`):
+
+| Intention | Behavior |
+|-----------|----------|
+| Bound `dest='+'` | Route overshoot → `PleccativeNumber('+', 4, dest='+')` |
+| Bound `dest='-'` / `'\|'` | Route onto that arm |
+| Exploratory `dest='?'` | Return a `BranchingResult` superposition (or a pluggable policy such as cyclic `C₃`) — **never** silently collapse to `+4` |
+
+Operators `+`, `-`, `*`, `/` document how `arm` and `dest` propagate; `ZeroHub.traces` / `last_trace()` expose inspection records.
+
+### `TriadicPhasor` (`μ₃` / Eisenstein lift)
+
+Exact 3-way symmetric numbers \(a + b\omega + c\omega^2\) with \(\omega = e^{i 2\pi/3}\) and the cyclotomic identity \(1 + \omega + \omega^2 = 0\). Closed under `+`/`*`, associative and commutative, with `rotate_c3()` implementing multiplication by \(\omega\), plus projections to \(\mathbb{C}\) and \(\mathbb{R}\).
+
+### Axiom comparison
+
+| Structure | Associativity | Commutativity | Neutrality (`\|` / `u`) | Zero behavior |
+|-----------|:-------------:|:-------------:|:-----------------------:|---------------|
+| Naive 1D / snap-Y | ✗ counterexample `(-3+5)+\|4 ≠ -3+(5+\|4)` | Snap-add yes; 1D product loses `\|` | Annihilated (`\|→0`) | Scalar cancel |
+| Indicative-Zero + intentional `dest` | Holds on same-arm; cross-arm needs `dest` / policy | Same-arm yes | Preserved as third ray | Hub routes by `dest` |
+| `μ₃` Eisenstein | ✓ | ✓ | Three coeffs; \(1+\omega+\omega^2=0\) | Kernel / cyclotomic zero |
+| `(b,d,u)` simplex | Convex combo (not a ring) | Symmetric in evidence | `u` first-class; \(b+d+u=1\) | Hub of the simplex |
+
+Concrete checks: bound `-4+8` → `+4`; exploratory `-4+8` → `BranchingResult`; `π(b,d,u)=b-d` leaves neutrality orthogonal (`π(0,0,1)=0`).
+
+### 3-way cyclic regime results
+
+`python -m benchmarks.run_pleccative_cyclic` (80 seeds, 600 steps, flip every 100) evaluates a circulant rock-paper-scissors / 120° phase-shift bandit where optimal phase advances `0→1→2→0`. The `μ₃` + Indicative-Zero router rotates belief by \(\omega\) on conflict (mass transfers with the environment); the evidential agent explores in `C₃` order (Afa cyclic algebra on `|A|=3`).
+
+| Agent | Opt Acc % | Post-Flip Rec | Persev Err |
+|-------|----------:|--------------:|-----------:|
+| 1D ε-Greedy | 83.54 | 9.1 | 31.5 |
+| 1D UCB1 | 73.15 | 28.8 | 89.7 |
+| Discounted TS | 75.58 | 20.1 | 67.0 |
+| Evidential `(b,d,u)` + C₃ Afa | 82.51 | 16.0 | 50.8 |
+| **μ₃ + Indicative-Zero router** | 76.31 | **4.2** | **16.6** |
+
+The μ₃ / Indicative-Zero head trades a few accuracy points for the fastest post-flip recovery and lowest perseveration — the expected signature when `C₃` 120° symmetry of the belief matches the generative process.
+
+![pleccative cyclic results](results/pleccative_cyclic_results.png)
 
 ## License
 
