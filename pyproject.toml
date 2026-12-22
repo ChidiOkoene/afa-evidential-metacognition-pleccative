@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "afa-metacog"
+version = "0.1.0"
+description = "Neurosymbolic metacognition prototype: Subjective Logic (b,d,u), Dempster conflict gates, and Afa-inspired F2^n XOR exploration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Chidi Okoene" }]
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+afa-benchmark-v1 = "benchmarks.run_v1:main"
+afa-benchmark-v2 = "benchmarks.run_v2:main"
+afa-benchmark-v3 = "benchmarks.run_v3:main"
+afa-benchmark-all = "benchmarks.run_all:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["afa_metacog*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
