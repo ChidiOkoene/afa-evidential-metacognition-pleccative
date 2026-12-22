@@ -1,0 +1,60 @@
+{
+  "agents": [
+    {
+      "agent": "1D \u03b5-Greedy",
+      "ambig_picks": 49.6125,
+      "mean_triggers": 0.0,
+      "opt_acc_pct": 83.5375,
+      "opt_acc_pct_se": 4.146136897387133,
+      "persev_errors": 31.5375,
+      "post_flip_recovery": 9.135,
+      "post_flip_recovery_se": 0.7563180134705242
+    },
+    {
+      "agent": "1D UCB1",
+      "ambig_picks": 51.6625,
+      "mean_triggers": 0.0,
+      "opt_acc_pct": 73.15208333333332,
+      "opt_acc_pct_se": 4.954771737081321,
+      "persev_errors": 89.7,
+      "post_flip_recovery": 28.8325,
+      "post_flip_recovery_se": 1.2399137507806743
+    },
+    {
+      "agent": "Discounted TS",
+      "ambig_picks": 54.8,
+      "mean_triggers": 0.0,
+      "opt_acc_pct": 75.58333333333334,
+      "opt_acc_pct_se": 4.802984821383932,
+      "persev_errors": 67.025,
+      "post_flip_recovery": 20.115,
+      "post_flip_recovery_se": 0.5320638472025703
+    },
+    {
+      "agent": "Evidential (b,d,u) + C\u2083 Afa",
+      "ambig_picks": 38.325,
+      "mean_triggers": 30.6375,
+      "opt_acc_pct": 82.50625000000001,
+      "opt_acc_pct_se": 4.247563582422133,
+      "persev_errors": 50.775,
+      "post_flip_recovery": 15.965,
+      "post_flip_recovery_se": 0.5113065983341111
+    },
+    {
+      "agent": "\u03bc\u2083 + Indicative-Zero router",
+      "ambig_picks": 88.3,
+      "mean_triggers": 33.0375,
+      "opt_acc_pct": 76.30624999999999,
+      "opt_acc_pct_se": 4.753921027606448,
+      "persev_errors": 16.6125,
+      "post_flip_recovery": 4.165,
+      "post_flip_recovery_se": 0.3751925339075926
+    }
+  ],
+  "benchmark": "pleccative_cyclic",
+  "flip_interval": 100,
+  "n_arms": 3,
+  "n_seeds": 80,
+  "symmetry": "C3_120deg",
+  "t_steps": 600
+}

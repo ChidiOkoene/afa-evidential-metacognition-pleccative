@@ -1,0 +1,54 @@
+{
+  "agents": [
+    {
+      "agent": "1D \u03b5-Greedy",
+      "ambig_picks": 98.0625,
+      "opt_acc_pct": 60.33541666666666,
+      "opt_acc_pct_se": 5.46943685666814,
+      "persev_errors": 29.9625,
+      "post_flip_recovery": 42.421875,
+      "post_flip_recovery_se": 2.0476597896168376
+    },
+    {
+      "agent": "1D UCB1",
+      "ambig_picks": 100.475,
+      "opt_acc_pct": 50.760416666666664,
+      "opt_acc_pct_se": 5.58952342164904,
+      "persev_errors": 84.375,
+      "post_flip_recovery": 60.321875,
+      "post_flip_recovery_se": 2.224472916139612
+    },
+    {
+      "agent": "Discounted TS (Bayesian)",
+      "ambig_picks": 82.55,
+      "opt_acc_pct": 41.67916666666667,
+      "opt_acc_pct_se": 5.512217943621796,
+      "persev_errors": 55.875,
+      "post_flip_recovery": 71.678125,
+      "post_flip_recovery_se": 1.5713432465214823
+    },
+    {
+      "agent": "Evidential+K (Uniform Ablation)",
+      "ambig_picks": 56.225,
+      "opt_acc_pct": 68.87291666666667,
+      "opt_acc_pct_se": 5.176645893449078,
+      "persev_errors": 20.3875,
+      "post_flip_recovery": 26.90625,
+      "post_flip_recovery_se": 1.2230101324926492
+    },
+    {
+      "agent": "Evidential+K + Afa F2^4 XOR",
+      "ambig_picks": 56.4375,
+      "opt_acc_pct": 68.625,
+      "opt_acc_pct_se": 5.187857668392609,
+      "persev_errors": 19.35,
+      "post_flip_recovery": 25.20625,
+      "post_flip_recovery_se": 1.12682312129264
+    }
+  ],
+  "benchmark": "v1",
+  "flip_interval": 120,
+  "n_rules": 16,
+  "n_seeds": 80,
+  "t_steps": 600
+}

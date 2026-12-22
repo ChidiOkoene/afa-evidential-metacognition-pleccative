@@ -1,0 +1,124 @@
+{
+  "benchmark": "v2",
+  "n_seeds": 80,
+  "stationary_false_alarms": {
+    "mean_false_alarms": 5.92,
+    "n_seeds": 50,
+    "stationary_opt_acc_pct": 65.28666666666668,
+    "steps": 300
+  },
+  "structured": [
+    {
+      "agent": "1D \u03b5-Greedy",
+      "ambig_picks": 55.9875,
+      "best_ts_gamma": 0.98,
+      "mode": "structured",
+      "opt_acc_pct": 36.93541666666667,
+      "opt_acc_pct_se": 5.39596685303754,
+      "persev_errors": 18.2375,
+      "post_flip_recovery": 71.43125,
+      "post_flip_recovery_se": 2.535995720026394
+    },
+    {
+      "agent": "Sliding-Window UCB (W=50)",
+      "ambig_picks": 73.55,
+      "best_ts_gamma": 0.98,
+      "mode": "structured",
+      "opt_acc_pct": 22.21666666666667,
+      "opt_acc_pct_se": 4.647696188555262,
+      "persev_errors": 11.3875,
+      "post_flip_recovery": 70.575,
+      "post_flip_recovery_se": 2.3526460335917507
+    },
+    {
+      "agent": "Tuned Discounted TS (\u03b3=0.98)",
+      "ambig_picks": 70.05,
+      "best_ts_gamma": 0.98,
+      "mode": "structured",
+      "opt_acc_pct": 22.435416666666665,
+      "opt_acc_pct_se": 4.663949165754976,
+      "persev_errors": 21.6625,
+      "post_flip_recovery": 103.990625,
+      "post_flip_recovery_se": 1.430468440657394
+    },
+    {
+      "agent": "Evidential+K + Rand Perm",
+      "ambig_picks": 50.2375,
+      "best_ts_gamma": 0.98,
+      "mode": "structured",
+      "opt_acc_pct": 46.80416666666667,
+      "opt_acc_pct_se": 5.57873938415476,
+      "persev_errors": 14.9375,
+      "post_flip_recovery": 51.009375,
+      "post_flip_recovery_se": 2.0578426864599724
+    },
+    {
+      "agent": "Evidential+K + Afa F2^4 XOR",
+      "ambig_picks": 50.6,
+      "best_ts_gamma": 0.98,
+      "mode": "structured",
+      "opt_acc_pct": 47.418749999999996,
+      "opt_acc_pct_se": 5.582715679261192,
+      "persev_errors": 15.525,
+      "post_flip_recovery": 51.5,
+      "post_flip_recovery_se": 2.07102405225048
+    }
+  ],
+  "uniform": [
+    {
+      "agent": "1D \u03b5-Greedy",
+      "ambig_picks": 51.2125,
+      "best_ts_gamma": 0.98,
+      "mode": "uniform",
+      "opt_acc_pct": 38.72708333333333,
+      "opt_acc_pct_se": 5.44623878220831,
+      "persev_errors": 29.6375,
+      "post_flip_recovery": 68.3,
+      "post_flip_recovery_se": 2.5414055535274174
+    },
+    {
+      "agent": "Sliding-Window UCB (W=50)",
+      "ambig_picks": 70.575,
+      "best_ts_gamma": 0.98,
+      "mode": "uniform",
+      "opt_acc_pct": 22.764583333333334,
+      "opt_acc_pct_se": 4.688059405277753,
+      "persev_errors": 14.675,
+      "post_flip_recovery": 72.8,
+      "post_flip_recovery_se": 2.429484416753892
+    },
+    {
+      "agent": "Tuned Discounted TS (\u03b3=0.98)",
+      "ambig_picks": 67.7625,
+      "best_ts_gamma": 0.98,
+      "mode": "uniform",
+      "opt_acc_pct": 23.81041666666667,
+      "opt_acc_pct_se": 4.761966144391397,
+      "persev_errors": 25.7125,
+      "post_flip_recovery": 99.321875,
+      "post_flip_recovery_se": 1.6811856599997133
+    },
+    {
+      "agent": "Evidential+K + Rand Perm",
+      "ambig_picks": 46.475,
+      "best_ts_gamma": 0.98,
+      "mode": "uniform",
+      "opt_acc_pct": 49.89375,
+      "opt_acc_pct_se": 5.590157322179649,
+      "persev_errors": 22.6875,
+      "post_flip_recovery": 46.53125,
+      "post_flip_recovery_se": 2.0203933121405315
+    },
+    {
+      "agent": "Evidential+K + Afa F2^4 XOR",
+      "ambig_picks": 47.4875,
+      "best_ts_gamma": 0.98,
+      "mode": "uniform",
+      "opt_acc_pct": 48.479166666666664,
+      "opt_acc_pct_se": 5.587583406505246,
+      "persev_errors": 22.7875,
+      "post_flip_recovery": 49.525,
+      "post_flip_recovery_se": 1.9645485923934278
+    }
+  ]
+}
