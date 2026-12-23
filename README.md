@@ -1,5 +1,7 @@
 # afa-evidential-metacognition-pleccative
 
+[Try the live Pleccative Expression Player](https://pleccative-four-operations.amusedgala3.chatgpt.site/). Enter `−4 + 8`, enable **Pause at the hub**, and choose where the remaining four units go when the signed value reaches zero.
+
 Neurosymbolic metacognition prototype combining:
 
 1. **Subjective Logic / evidential `(b, d, u)` simplex** — 120° geometry with `b + d + u = 1`, treating uncertainty/neutrality as a first-class third epistemic axis.
