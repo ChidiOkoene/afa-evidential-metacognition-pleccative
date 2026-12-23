@@ -1,0 +1,53 @@
+% ============================================================================
+% Philosopher's Contribution to arXiv Preprint:
+% Section 2: Epistemological Foundations & Cross-Cultural Lineage
+% Section 7: Formal Expressiveness Litmus Test, Scope, and Honest Limitations
+% ============================================================================
+
+\section{Epistemological Foundations and Cross-Cultural Lineage}
+\label{sec:epistemology}
+
+\subsection{The Three-Way Collapse of Scalar Zero}
+\label{subsec:zero_collapse}
+
+Standard reinforcement learning, decision theory, and neurosymbolic scoring architectures typically project agent valuations onto the one-dimensional real line $\mathbb{R}$, encoding favorable evidence along $\mathbb{R}_{>0}$, unfavorable evidence along $\mathbb{R}_{<0}$, and neutrality at the singleton origin $0$. While algebraically economical for closed, stationary bookkeeping, this scalar compression introduces a severe \emph{epistemic category collapse} in non-stationary, rule-sparse environments. A single scalar value $x = 0$ conflates at least three ontologically and operationally distinct states:
+
+\begin{enumerate}
+    \item \textbf{Absence (Epistemic Ignorance):} No relevant evidence has been observed; the agent has not yet encountered the state or rule.
+    \item \textbf{Dynamic Equilibrium (Evidential Conflict):} Strong positive and negative evidence actively cancel out---either because the underlying rule is genuinely stochastic/contradictory (e.g., a 50/50 decoy) or because a silent regime shift has inverted previously reliable evidence.
+    \item \textbf{Epistemic Openness (Category Inapplicability):} The domain is too fluid or under-specified for the current binary predicate to apply, requiring hypothesis generation rather than binary commitment.
+\end{enumerate}
+
+Collapsing all three states to a memoryless point $0 \in \mathbb{R}$ blinds an autonomous agent to \emph{why} its net score is zero. In stationary environments this collapse is benign; under silent regime shifts, it forces the agent either to perseverate on stale beliefs or to rely on unstructured random jitter ($\varepsilon$-greedy noise) that treats contradiction and ignorance identically.
+
+\subsection{Reification, Bradley's Regress, and the Pleccative Catalyst}
+\label{subsec:bradley_regress}
+
+A recurring intuition---recently crystallized in popular mathematical discourse around ``pleccative numbers,'' which adjoin a third ray $|n$ at $120^\circ$ to the positive and negative half-lines---attempts to resolve the cramping of the $180^\circ$ binary line by promoting neutrality into a third signed magnitude. Philosophically, however, this move commits an equivocation between two incompatible kinds of ``third'':
+\begin{itemize}
+    \item \textbf{Ternary polarity} (a third symmetric substance standing alongside $+$ and $-$ as a peer), and
+    \item \textbf{Relational neutrality} (the equivalence, balance, or mediation holding \emph{between} opposing poles).
+\end{itemize}
+
+Attempting to reify a structural relation (such as equivalence $=$ or equilibrium) as an ordinary first-order object on the same level as its relata triggers a classic variant of \emph{Bradley's regress}~\cite{bradley1893appearance}: once the mediating relation is turned into another object, a higher-order relation is immediately required to bind that new object back to $+$ and $-$. Algebraically, this conceptual tension surfaces directly at the origin: on a 1D line, crossing $0$ is uniquely determined, whereas at a 3-way junction $0$ becomes underdetermined unless either (i) the space is lifted to two dimensions (splitting into $120^\circ$ rotational symmetry $\mathbb{Z}[\omega]$ or a 2D evidential simplex $(b, d, u)$), or (ii) $0$ ceases to be a passive origin and becomes a \emph{routing hub} (an indicative zero) paired with directed, path-dependent states.
+
+Crucially, if numbers on such a junction are simply tagged with pre-declared final \emph{destinations} at the start of reasoning, the system falls into circularity (\emph{petitio principii}): it smuggles the outcome into the premise, destroying the exploratory function of calculation and proof. Resolving this paradox requires separating \textbf{destination} (a fixed endpoint) from \textbf{disposition} (a local transition or routing rule triggered at conflict).
+
+\subsection{Non-Binary and Combinatorial Epistemologies}
+\label{subsec:cross_cultural}
+
+Rather than inventing non-binary reasoning ex nihilo, our architecture draws on four historically stable philosophical and formal traditions that explicitly refuse to collapse indeterminacy and dynamic tension into an unstructured scalar zero:
+
+\begin{itemize}
+    \item \textbf{Jain \emph{Sy\=adv\=ada} and \emph{Anek\=antav\=ada}:} Ancient Indian Jain epistemology formalizes many-sided predication (\emph{saptabha\.ng\=i}), elevating \emph{avaktavya} (``inexpressible'' or ``underdetermined'') to a first-class epistemic stance alongside assertion and denial rather than treating it as error.
+    \item \textbf{C.~S.~Peirce's Triadic Categories:} Peirce argued that dyadic relations (brute opposition, action--reaction, $+$/$-$) are structurally unstable without an irreducible \emph{Thirdness}---a mediating habit, rule, or interpretive relation governing how opposing terms interact~\cite{peirce1931collected}.
+    \item \textbf{Igbo \emph{Ezumezu} Logic and Relational Synthesis:} Formalized by Chimakonam~\cite{chimakonam2019ezumezu} from Igbo relational metaphysics (exemplified culturally in the dyad \emph{Chi} and \emph{Eke} generating \emph{Chineke} without mutual annihilation), \emph{Ezumezu} introduces a complementary third value alongside true (\emph{ezu}) and false (\emph{izu}) in which opposing poles harmonize contextually rather than canceling to zero.
+    \item \textbf{Combinatorial Discovery Engines (\emph{Afa}, \emph{If\'a}, \emph{Yijing}, and Llull's \emph{Ars Magna}):} To explore untamed domains without pre-fixing the destination, multiple traditions developed finite, cyclical state spaces driven by controlled stochasticity or local instability. Igbo \emph{Afa} (16 \emph{elilie afa} paired into 256 composite configurations, described by Onwuejeogwu~\cite{onwuejeogwu1981igbo} as ``a system of connotation and ideational content, by which judgement of the unknown is derived from the known'') and Yoruba \emph{If\'a}~\cite{longe1983ifa,eglash1999african} map stochastic casts into a closed binary combinatorial space ($\mathbb{F}_2^4$ / $\mathbb{F}_2^8$) before projecting relational interpretations onto concrete decisions. Similarly, the Chinese \emph{Yijing} encodes local instability directly via changing lines (values $6$ and $9$ vs.\ stable $7$ and $8$), generating state transitions without pre-declaring final endpoints, while Ramon Llull's \emph{Ars Magna}~\cite{bonner2007art} explicitly separated the \emph{ars inveniendi} (combinatorial art of discovery) from the \emph{ars iudicandi} (deductive verification).
+\end{itemize}
+
+\subsection{From Philosophical Analogy to Two-Layer Neurosymbolic Architecture}
+\label{subsec:two_layer}
+
+Contemporary neurosymbolic AI has begun adopting paraconsistent and bilattice semantics to distinguish ignorance from inconsistency~\cite{belnap1977useful,allen2025sound,andrade2026epistemic}, while parallel scholarship in African philosophy has explored \emph{Ezumezu} and \emph{If\'a} conceptually in relation to AI ethics and logic. Yet these literatures rarely intersect empirically. Our synthesis operationalizes the distinction between \emph{ars inveniendi} and \emph{ars iudicandi} as a two-layer neurosymbolic metacognitive loop: an \textbf{exploratory upstairs layer}---combining Subjective Logic's $(b, d, u)$ simplex~\cite{josang2016subjective}, a calibrated Dempster-conflict CUSUM gate~\cite{page1954cusum}, and a finite cyclical $\mathbb{F}_2^n$ explorer---coupled to a \textbf{downstairs 1D readout projection} ($\pi: \Delta^2 \to \mathbb{R}$) for digital-twin execution.
+
+% ============================================================================

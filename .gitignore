@@ -14,3 +14,13 @@ venv/
 htmlcov/
 .DS_Store
 *.png.bak
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.bbl
+paper/*.blg
+paper/*.pdf

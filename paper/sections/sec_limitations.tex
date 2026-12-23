@@ -1,0 +1,21 @@
+\section{Formal Expressiveness, Scope, and Honest Limitations}
+\label{sec:limitations}
+
+\subsection{The Hamilton Expressiveness Litmus Test}
+\label{subsec:hamilton_test}
+
+A central methodological question for any proposed algebraic extension---including our \texttt{PleccativeNumber} and \texttt{ZeroHub} constructions---is whether fusing \emph{identity} and \emph{intention} into a single object is \textbf{formally expressive} or merely \textbf{evocative} (syntactic sugar). Historical precedent supplies a sharp criterion: Hamilton's quaternions~\cite{hamilton1853lectures} were not merely a relabeling of $(\text{scalar}, \text{vector})$ pairs because quaternion multiplication coupled the two components inseparably, preserving a multiplicative norm and eliminating gimbal lock under $SU(2) \to SO(3)$.
+
+By the same litmus test, a tuple $(\text{arm}, \text{mag}, \text{dest})$ is \emph{merely a product-type data structure} whenever $\text{dest}$ sits inert as metadata until an external router inspects it at $0$. It crosses into genuine formal expressiveness only when composition couples magnitude and steering bidirectionally (as in a semidirect product or holonomy invariant), making path-dependent history or invalid transitions intrinsic to the algebra itself. We therefore distinguish strictly in our empirical claims between (i) the proven operational utility of unbundling scalar $0$ via $(b, d, u)$ and calibrated conflict gating, and (ii) the stronger algebraic conjecture of coupled non-commutative steering, which we test explicitly rather than assume.
+
+\subsection{Scope and Methodological Limitations}
+\label{subsec:honest_limits}
+
+To prevent overclaiming and clarify open research frontiers, we state four explicit boundaries of the present work:
+
+\begin{enumerate}
+    \item \textbf{Catalyst vs.\ New Number System:} We do not claim that 1D pleccative numbers replace standard real arithmetic or solve foundational number theory. Our executable axiom suite demonstrates why naive Y-ray addition fails associativity and why rigorous operationalization requires lifting to $\mathbb{Z}[\omega]$ (for $C_3$ symmetry) or $\Delta^2$ (for structured neutrality).
+    \item \textbf{Flat vs.\ Compositional Scaling:} As our v1--v2 ablations demonstrate, treating $\mathbb{F}_2^4$ states as unstructured atomic labels strips out the relational composition that makes \emph{Afa}-style systems non-trivial, reducing XOR traversal to plain without-replacement permutation. Compositional gains appear only when the environment's reward structure respects the bit-factorized algebra, and even then face fundamental information-theoretic signal-to-noise limits as $n$ grows.
+    \item \textbf{Sensitivity vs.\ Stability Tradeoffs:} Fast regime detection at a routing hub inherently trades off against steady-state plateau stability under stationary noise. Without calibrated hysteresis (such as our CUSUM drift bound $\delta > 2p(1-p)$), rapid switching degrades steady-state accuracy---a failure mode directly analogous to ``monitor collapse'' in contemporary metacognitive AI.
+    \item \textbf{Cultural Fidelity vs.\ Computational Abstraction:} Operationalizing structural motifs from Igbo \emph{Afa} and \emph{Ezumezu} as finite binary groups ($\mathbb{F}_2^n$) and conflict-gated transitions is a deliberate formal abstraction, not an exhaustive account of the lived hermeneutic, ethical, and communal practices of \emph{Odinani} or African divinatory traditions.
+\end{enumerate}

@@ -192,3 +192,137 @@ def recovery_time(correct_seq: np.ndarray, start: int, horizon: int, window: int
         if np.mean(correct_seq[start + offset : start + offset + window]) >= thresh:
             return int(offset)
     return int(horizon)
+
+
+# ---------------------------------------------------------------------------
+# Hysteretic physical loop (path-dependent zero-crossing environment)
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class HystereticLoopEnv:
+    """Path-dependent hysteretic loop where the optimal arm depends on *direction*
+    of the last zero-crossing — with a mandatory neutral dwell.
+
+    State machine
+    -------------
+    Latent polarity ``σ ∈ {+1, −1}`` records which way the control crossed ``0``.
+    Arms are the three Y-rays ``{0,1,2} ↔ {+, |, −}``. Immediately after a
+    crossing the system dwells on the neutral ray ``|`` for ``dwell`` steps
+    (hysteretic dead-zone), then locks onto the direction arm:
+
+    - after a **positive** crossing: dwell on ``1`` (``|``), then ``0`` (``+``),
+    - after a **negative** crossing: dwell on ``1`` (``|``), then ``2`` (``−``).
+
+    Memoryless scalar controllers perseverate on the pre-cross arm through the
+    dwell; a coupled ``ℝ_{≥0} ⋊ C₃`` controller that accumulates winding can
+    rotate ``+ → | → −`` (or reverse) and track the holonomy.
+    """
+
+    p_good: float = 0.92
+    p_decoy: float = 0.30
+    p_bad: float = 0.08
+    dwell: int = 30
+    crossing_every: int = 80
+    start_sigma: int = 1
+
+    def __post_init__(self) -> None:
+        self.sigma = 1 if int(self.start_sigma) >= 0 else -1
+        self.t = 0
+        self.last_cross_dir = self.sigma  # +1 or -1
+        self.steps_since_cross = 10**9  # start already past dwell
+        self.crossings: List[Tuple[int, int]] = []
+
+    @property
+    def n_arms(self) -> int:
+        return 3
+
+    def in_dwell(self) -> bool:
+        return self.steps_since_cross < int(self.dwell)
+
+    def optimal_arm(self) -> int:
+        """Arm index: neutral during dwell, else direction of last crossing."""
+        if self.in_dwell():
+            return 1  # |
+        if self.last_cross_dir > 0:
+            return 0  # +
+        return 2  # −
+
+    def probs(self) -> np.ndarray:
+        p = np.full(3, self.p_bad, dtype=float)
+        opt = self.optimal_arm()
+        p[opt] = self.p_good
+        # During direction-lock, soft-punish the opposite polarity more than neutral
+        if not self.in_dwell():
+            p[1] = self.p_decoy
+            opposite = 2 if opt == 0 else 0
+            p[opposite] = min(self.p_bad, 0.10)
+        else:
+            # Dwell: old direction arm looks especially bad (hysteretic trap)
+            p[0] = self.p_bad if self.last_cross_dir > 0 else self.p_decoy
+            p[2] = self.p_bad if self.last_cross_dir < 0 else self.p_decoy
+            # Actually: the *previous* direction (opposite of new) is the trap
+            prev = 2 if self.last_cross_dir > 0 else 0
+            p[prev] = min(self.p_bad, 0.10)
+        return p
+
+    def _maybe_cross(self) -> None:
+        """Silent polarity flip on a fixed schedule (hysteretic zero-crossing)."""
+        if self.t > 0 and (self.t % self.crossing_every) == 0:
+            self.sigma = -self.sigma
+            self.last_cross_dir = self.sigma
+            self.steps_since_cross = 0
+            self.crossings.append((self.t, self.sigma))
+
+    def step(self, rng: np.random.Generator, a: int) -> Tuple[float, int]:
+        """Take action ``a``; return ``(reward, optimal_arm)``."""
+        opt = self.optimal_arm()
+        p = self.probs()[int(a)]
+        r = 1.0 if rng.random() < p else -1.0
+        self.t += 1
+        self.steps_since_cross += 1
+        self._maybe_cross()
+        return float(r), int(opt)
+
+    def reset(self, start_sigma: Optional[int] = None) -> None:
+        if start_sigma is not None:
+            self.sigma = 1 if int(start_sigma) >= 0 else -1
+        self.last_cross_dir = self.sigma
+        self.t = 0
+        self.steps_since_cross = 10**9
+        self.crossings.clear()
+
+
+def make_hysteretic_reward_table(
+    rng: np.random.Generator,
+    t_steps: int = 480,
+    crossing_every: int = 80,
+    dwell: int = 30,
+    p_good: float = 0.92,
+    p_decoy: float = 0.30,
+    p_bad: float = 0.08,
+    start_sigma: int = 1,
+) -> Tuple[np.ndarray, np.ndarray, List[int]]:
+    """Precompute ±1 rewards and the optimal-arm sequence for paired comparisons.
+
+    Returns ``(reward_table[t, a], optimal_arm[t], cross_times)``.
+    """
+    env = HystereticLoopEnv(
+        p_good=p_good,
+        p_decoy=p_decoy,
+        p_bad=p_bad,
+        dwell=dwell,
+        crossing_every=crossing_every,
+        start_sigma=start_sigma,
+    )
+    table = np.zeros((t_steps, 3))
+    optimal = np.zeros(t_steps, dtype=int)
+    for t in range(t_steps):
+        optimal[t] = env.optimal_arm()
+        ps = env.probs()
+        table[t] = np.where(rng.random(3) < ps, 1.0, -1.0)
+        env.t += 1
+        env.steps_since_cross += 1
+        env._maybe_cross()
+    cross_times = [t for t, _ in env.crossings]
+    return table, optimal, cross_times

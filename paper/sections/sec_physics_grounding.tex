@@ -1,0 +1,64 @@
+\section{Physical and Information-Theoretic Grounding}
+\label{sec:physics}
+
+Before formalizing the neurosymbolic architecture, it is useful to ground the two competing intuitions behind ``pleccative'' numbers---a third symmetric sign at $120^\circ$ versus an expanded neutral axis---in what physical law actually permits. In physics, neutrality and $3$-way symmetry are distinct structures governed by different symmetry groups, and conflating them produces immediate conservation and dynamical anomalies.
+
+\subsection{Neutrality vs.\ Three-Way Symmetry in Physical Systems}
+\label{sec:physics-symmetry}
+
+In physical systems, ``neutral'' does not denote a third sign on a one-dimensional real axis; it appears in two structurally distinct forms:
+\begin{enumerate}
+    \item \textbf{Gauge reference (electrical circuits).} Electrostatic potential $V$ is defined only up to a global additive shift $V \mapsto V + V_0$; only potential differences $\Delta V$ are physically observable. A circuit's ``neutral'' conductor is a low-impedance boundary condition pinning $V = 0$ to Earth reference while still sinking or sourcing full return current. Its exact physical dual is the high-impedance tri-state $Z$ (open circuit), which clamps current ($I = 0$) and leaves potential floating---acting as an identity element under bus merge ($x \sqcup Z = x$).
+    \item \textbf{Zero-charge kernel (electromagnetism and particle physics).} Let $\varphi : \mathcal{S} \to \mathbb{R}$ map physical states to net electric charge $Q$. The neutral sector $\ker(\varphi) = \{s \in \mathcal{S} : Q(s) = 0\}$ is not a single point but a high-dimensional subspace containing physically distinct entities (photons, neutrons, neutral atoms, and electric dipoles) separated by orthogonal quantum numbers and higher multipole moments.
+\end{enumerate}
+
+True $3$-way ``pleccative'' symmetry ($\mathbb{Z}_3$ or $\mu_3 = \{1, \omega, \omega^2\}$ with $\omega = e^{2\pi i/3}$ and $1 + \omega + \omega^2 = 0$) also occurs in nature, but as \emph{ternary polarity} rather than neutrality: in three-phase AC power (three $120^\circ$-shifted phases whose vector sum cancels at a balanced neutral bus), in quantum chromodynamics (where three symmetric color charges transform under $SU(3)$ and combine into a color-neutral singlet), and in $3$-state Potts / clock models. Crucially, physical $120^\circ$ configurations stabilize only in $\ge 2$ dimensions as minima of a $\mathbb{Z}_3$-symmetric Landau potential,
+\begin{equation}
+    V(z) = -\alpha |z|^2 + \beta |z|^4 - \gamma \operatorname{Re}(z^3), \qquad z \in \mathbb{C},\; \alpha, \beta, \gamma > 0,
+    \label{eq:z3-potential}
+\end{equation}
+which replaces the $180^\circ$ bistable Ising/cusp potential with three competing basins meeting at a triple point---the same minimum-energy geometry that forces soap films to meet at $120^\circ$ Plateau junctions.
+
+\subsection{Zero as a Scattering Junction and Unitary Exploration}
+\label{sec:physics-scattering}
+
+On a one-dimensional line, the origin $0$ requires no routing rule because trajectories crossing $0$ have a unique exit. At a $3$-way branch point, position alone is underdetermined; in dynamical systems and quantum graphs, this forces an upgrade from scalar coordinates to phase-space states $(x, p)$ coupled to a vertex operator at $0$. Physics offers two canonical mechanisms:
+\begin{itemize}
+    \item \textbf{Chiral $3$-port circulator (classical deterministic routing).} By breaking time-reversal symmetry (e.g., via a magnetic bias field in microwave/superconducting circuits), a $3$-port circulator applies a fixed cyclic permutation $+ \to - \to \mid \to +$ at $0$ without requiring pre-declared destinations on incoming signals.
+    \item \textbf{Unitary $3$-port splitter / quantum walk (superposition without pre-commitment).} A classical switch that requires each number to declare its exit arm up front destroys open-ended exploration. By contrast, a unitary $3 \times 3$ scattering matrix (optical ``tritter'') splits an incoming state at $0$ into a coherent cyclical superposition across all three arms; three-state quantum walks on cycles exploit this third internal state to toggle between linear spreading (exploration) and localization (exploitation) \citep{takahashi2023bandit}, while observable expectation values $\langle \hat{O} \rangle \in \mathbb{R}$ provide a clean projection back onto the one-dimensional real line (the digital-twin readout).
+\end{itemize}
+
+\subsection{Information-Theoretic Scaling and SNR Floor on $\mathbb{F}_2^n$}
+\label{sec:physics-snr}
+
+Consider an $n$-bit structured rule space $\mathcal{X} = \mathbb{F}_2^n$ ($|\mathcal{X}| = 2^n$, where $n = 8$ recovers the $256$-state Igbo \emph{Afa} / \emph{If\'a} hypercube) with hidden target $x^\star \in \mathbb{F}_2^n$ and noisy linear Hamming-match reward. Under binary observation noise rate $p \in (0, \tfrac{1}{2})$, pulling arm $x$ yields expected reward
+\begin{equation}
+    \mathbb{E}[r(x)] = (1 - 2p)\left(1 - \frac{d_H(x, x^\star)}{n}\right) + p,
+    \label{eq:hamming-reward}
+\end{equation}
+where $d_H(x, x^\star)$ is the Hamming distance. Flipping a single bit changes the expected reward by only
+\begin{equation}
+    \Delta p = \frac{1 - 2p}{n}.
+    \label{eq:bit-contrast}
+\end{equation}
+By standard Chernoff--Fisher lower bounds for Bernoulli hypothesis testing, distinguishing a single bit with confidence $1 - \delta_{\text{err}}$ requires $\Omega\!\left(\Delta p^{-2} \log(n/\delta_{\text{err}})\right)$ samples per coordinate under local single-bit perturbations. Conversely, orthogonal Walsh--Hadamard (or hierarchical $\mathbb{F}_2^{n/2} \times \mathbb{F}_2^{n/2}$) probes query global half-spaces simultaneously, yielding an information-theoretic recovery scaling of $O\!\left(n / (1 - 2p)^2\right)$ versus $\Omega(2^n)$ for unstructured flat search. Equation~\eqref{eq:bit-contrast} directly diagnoses the empirical SNR ceiling at $n = 8, p = 0.15$: $\Delta p = 0.0875$, so short flip horizons ($\le 200$ steps) starve exact-match identification of Bernoulli signal-to-noise ratio unless per-bit Hamming accuracy and orthogonal probes are used.
+
+\subsection{CUSUM Phase Boundary and the Holonomy Litmus Test}
+\label{sec:physics-cusum-holonomy}
+
+Under stationary Bernoulli noise $p$ on a locked winning rule, two consecutive independent observations disagree with probability $2p(1-p)$, setting a strict noise floor for Dempster conflict $K_t$. In Page's cumulative sum (CUSUM) detector \citep{page1954cusum},
+\begin{equation}
+    S_t = \max\!\left(0,\; S_{t-1} + K_t - \delta\right),
+    \label{eq:cusum}
+\end{equation}
+the critical drift curve $\delta_c(p) = 2p(1-p)$ defines a sharp \emph{phase boundary}: for $\delta < \delta_c(p)$, $S_t$ has positive drift under stationary noise, inducing ``monitor collapse'' (spurious regime-flip alarms); for $\delta > \delta_c(p)$, $S_t$ experiences restoring drift toward zero during stationary plateaus while crossing threshold $H$ in $O(H / (\mathbb{E}[K_{\text{flip}}] - \delta))$ steps after a genuine regime shift.
+
+Finally, physics supplies a falsifiable litmus test for whether fusing identity and intention into a single algebraic object $(a, m, d)$ is \emph{formally expressive} rather than syntactic sugar: \textbf{loop holonomy}. Just as Hamilton's quaternions and non-Abelian gauge fields encode path-dependent Berry phases around closed loops in parameter space, a coupled non-commutative operator at \texttt{ZeroHub} is formally expressive if and only if traversing a closed cycle of operations around $0$ accumulates a non-trivial path invariant (hysteresis or winding number) required to track a non-conservative, history-dependent physical regime that commutative scalar states erase.
+
+\subsection{Empirical Verification in v4: Critical Damping, Nonzero Holonomy, and Nuisance-Variance Scaling}
+The v4 experimental suite directly confirms all three physical predictions above:
+\begin{enumerate}
+  \item \textbf{Critical damping on $C_3$:} Placing the calibrated CUSUM gate inside \texttt{ZeroHub} cuts spurious arm switches from $32.7$ to $5.3$ across $600$ steps (matching the $5$ true flips), lifting $\mu_3 + \texttt{ZeroHub}$ accuracy to $91.81\%$ ($6.5$-step recovery) versus $82.51\%$ for 1D $\varepsilon$-greedy and $82.71\%$ for ungated evidential+$C_3$.
+  \item \textbf{Nonzero geometric holonomy:} On the hysteretic loop, the coupled semidirect algebra $\mathbb{R}_{\ge 0} \rtimes C_3$ achieves $69.21\%$ accuracy and $3.1$-step recovery (versus $5.3$ for $\varepsilon$-greedy and $6.0$ for passive $(\text{state}, \text{tag})$), while exhibiting a mean $|\text{winding}| = 323.0$ compared to $0.0$ for every scalar and passive-tag baseline---confirming that identity--intention coupling is physically irreducible whenever the environment carries path-dependent hysteresis.
+  \item \textbf{Full-rank probing vs.\ block nuisance variance at $n=8$:} Under $T_{\text{flip}}=400$, Walsh--Hadamard probing reaches $64.32\%$ per-bit accuracy and $8.69\%$ exact-state accuracy ($3.1\times$ flat search at $2.82\%$, $21\times$ Discounted Thompson Sampling at $0.41\%$). Notably, hierarchical $\mathbb{F}_2^4 \times \mathbb{F}_2^4$ achieved only $2.32\%$--$4.44\%$ exact accuracy because under a scalar Hamming reward, fixing or searching one $4$-bit block leaves the remaining $4$ bits as unmodeled nuisance variance; only full-rank orthogonal probes cancel cross-bit interference, while exact $8$-bit recovery remains fundamentally bounded by the finite-horizon SNR floor $\Delta p = (1-2p)/n$.
+\end{enumerate}

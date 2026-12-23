@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unbundling Scalar Zero:\\
+Conflict-Gated Evidential Metacognition and Compositional $\mathbb{F}_2^n$ Exploration\\
+in Non-Stationary Neurosymbolic Environments}
+
+\author{Chidiebere Okoene\\
+\small \texttt{https://github.com/ChidiOkoene/afa-evidential-metacognition-pleccative}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neurosymbolic agents that compress belief onto a signed real line inherit a structural failure at scalar zero: absence, dynamic conflict, and regime openness collapse to a single annihilator. In non-stationary bandits---silent flips, cyclic $C_3$ rewards, and bit-factorized Hamming structure---this collapse yields perseveration, delayed recovery, and monitor collapse under stationary noise. We formalize a pleccative \emph{catalyst} (three-ray intuition as negative axiom, not a claimed new number system), prove the bifurcation into Eisenstein $\mu_3$ polarity versus Subjective Logic $(b,d,u)$ neutrality, and state an expressiveness criterion separating tagged product types from coupled $\mathbb{R}_{\ge 0}\rtimes C_3$ holonomy. Physically, neutrality is a gauge/kernel structure while $120^\circ$ symmetry is ternary polarity; information-theoretically, single-bit contrast $\Delta p=(1-2p)/n$ explains the $n{=}8$ SNR ceiling. Architecturally we couple upstairs $\mathbb{F}_2^n$ exploration (Walsh--Hadamard / hierarchical Igbo \emph{Afa} $\mathbb{F}_2^4\times\mathbb{F}_2^4$), a ZeroHub with calibrated CUSUM ($\delta=2p(1-p)+\mathrm{margin}$), and a downstairs $1$D readout. Empirically (all numbers from \texttt{benchmarks.run\_all}): CUSUM at $H{=}3.5$ yields $\mathbf{0.00}$ false alarms$/300$ steps for $p\in\{0.10,0.15,0.20\}$; CUSUM-gated $\mu_3$ reaches $\mathbf{91.81\%}$ optimal accuracy on cyclic $C_3$ versus $\varepsilon$-Greedy $82.51\%$ while cutting EMA triggers $32.7\to5.3$; Coupled $\mathbb{R}_{\ge 0}\rtimes C_3$ leads hysteretic recovery at $\mathbf{3.1}$ steps ($69.21\%$ acc) with nonzero winding. Honest nulls: flat $n{=}4$ still beats Walsh--Hadamard on exact-match ($50.56\%$ vs $30.55\%$); at $n{=}8$ exact-match remains SNR-limited ($3.94\%$ standard / $8.69\%$ long vs flat $3.71\%$ / $2.82\%$), while per-bit Hamming accuracy holds at $64.32\%$ (long). Code and figures: \citep{okoene2026afa}.
+\end{abstract}
+
+\section{Introduction}
+
+Non-stationarity is routine in deployed learning systems: policies drift, users react, and symbolic constraints flip silently. Bandit algorithms with forgetting remain strong baselines \citep{lattimore2020bandit,garivier2011swucb}, yet metacognitive monitors that compress evaluation onto a single signed scalar inherit a \textbf{three-way collapse of zero}---absence, conflict, and openness become indistinguishable. The failure is concrete: after a silent rule flip, a 1D agent either perseverates (UCB1) or treats every noisy disagreement as a flip (monitor collapse). Ambiguous $50/50$ decoys waste pulls because ``uncertain'' and ``contradictory'' look identical at $0$.
+
+A viral ``pleccative numbers'' intuition---adjoining a third ray $|n$ at $120^\circ$---diagnoses the cramp of the $180^\circ$ line, but literal 1D three-ray arithmetic is not a free lunch: executable counterexamples show non-associativity, and tagging each term with a pre-declared destination begs the exploratory question. The productive move is architectural: unbundle scalar $0$ into Subjective Logic $(b,d,u)$ with Dempster conflict $K$ \citep{josang2016subjective,dempster1967upper,shafer1976mathematical}, gate regime detection with calibrated CUSUM \citep{page1954cusum}, explore with compositional $\mathbb{F}_2^n$ structure (Igbo \emph{Afa}-inspired), and reserve coupled $\mathbb{R}_{\ge 0}\rtimes C_3$ holonomy for regimes that genuinely require path dependence.
+
+This paper integrates formal logic, mathematics, physics, epistemology, and cognitive science with a fully reproduced v1--v4 empirical suite. Throughout we obey an explicit claim audit: flat $\mathbb{F}_2^4$ XOR is a \emph{tie} with uniform/rand-perm coverage in v1/v2 (not a win); $n{=}8$ is not ``solved''; ungated $\mu_3$ does not dominate $\varepsilon$-Greedy until CUSUM gating; bare $(\mathrm{arm},\mathrm{mag},\mathrm{dest})$ is not a new algebra until coupling is demonstrated.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig1_geometry_lift.pdf}
+  \caption{Geometric lift used throughout: scalar collapse of $0$; Y-tripod; bifurcation into $\mu_3$ vs.\ $(b,d,u)$.}
+  \label{fig:geometry-emp}
+\end{figure}
+
+\input{sections/sec_epistemology}
+
+\input{sections/sec2_formal_logic}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{../figures/camp/fig1_bifurcation_geometry.png}
+  \caption{Camp diagram: bifurcation geometry of three-ray arithmetic into $\mathbb{Z}[\omega]$ polarity vs.\ structured neutrality.}
+  \label{fig:camp-bifurcation}
+\end{figure}
+
+\input{sections/sec3_formal_math}
+
+\input{sections/sec_physics_grounding}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\linewidth]{../figures/camp/fig_physics_potential_landscape.png}\hfill
+  \includegraphics[width=0.48\linewidth]{../figures/camp/fig_physics_zerohub_scattering.png}
+  \caption{Physics grounding: $\mathbb{Z}_3$ Landau potential with three basins (left); ZeroHub as a scattering junction (right).}
+  \label{fig:camp-physics}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\linewidth]{../figures/camp/fig_physics_scaling_phase_boundary.png}
+  \caption{CUSUM phase boundary: $\delta_c(p)=2p(1-p)$ separates monitor collapse from restoring drift.}
+  \label{fig:camp-phase}
+\end{figure}
+
+\input{sections/cognitive_foundations}
+
+\section{Neurosymbolic Architecture}
+\label{sec:architecture}
+
+The closed loop (Figures~\ref{fig:arch-emp}--\ref{fig:camp-arch}) implements three layers:
+\begin{description}
+  \item[Upstairs] Compositional exploration over $\mathbb{F}_2^n$: Walsh--Hadamard half-space probes, residual RLS credit assignment, and hierarchical $\mathbb{F}_2^4\times\mathbb{F}_2^4$ chunking at $n{=}8$ (Igbo \emph{Afa}-inspired), with hard RLS covariance reset on CUSUM fire.
+  \item[Mezzanine] ZeroHub + calibrated CUSUM on Dempster $K$ with $\delta=2p(1-p)+\mathrm{margin}$. On fire: $\omega$-rotate $\mu_3$ belief and/or restart $O(n)$ exploration---gated so stationary plateaus do not thrash.
+  \item[Downstairs] Digital-twin projection $\pi(b,d,u)=b-d$ (equivalently $E=b+au$) for 1D execution.
+\end{description}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig2_architecture_loop.pdf}
+  \caption{Empirical architecture loop: upstairs explorer $\leftrightarrow$ ZeroHub/CUSUM $\leftrightarrow$ downstairs $\mathbb{R}$ readout.}
+  \label{fig:arch-emp}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{../figures/camp/fig3_two_layer_afa_architecture.png}
+  \caption{Camp diagram: two-layer \emph{Afa} / CUSUM digital twin with combinatorial upstairs exploration.}
+  \label{fig:camp-arch}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{../figures/camp/fig2_zerohub_cusum_routing.png}
+  \caption{Camp diagram: ZeroHub routing with CUSUM-gated conflict mass $K$.}
+  \label{fig:camp-zerohub}
+\end{figure}
+
+\section{Empirical Evaluation}
+\label{sec:empirical}
+
+All tables below are reproduced by \texttt{python -m benchmarks.run\_all} and committed under \texttt{results/} and \texttt{figures/}. We state claims only at the strength licensed by the claim audit.
+
+\subsection{v1--v2: evidential unbundling and honest flat-XOR ties}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Opt Acc \% & Post-Flip Rec & Persev Err & Ambig Picks \\
+\midrule
+1D $\varepsilon$-Greedy & 60.34 & 42.4 & 30.0 & 98.1 \\
+1D UCB1 & 50.76 & 60.3 & 84.4 & 100.5 \\
+Discounted TS (Bayesian) & 41.68 & 71.7 & 55.9 & 82.5 \\
+Evidential+K (Uniform Ablation) & 68.87 & 26.9 & 20.4 & 56.2 \\
+Evidential+K + Afa $\mathbb{F}_2^4$ XOR & 68.62 & 25.2 & 19.4 & 56.4 \\
+\bottomrule
+\end{tabular}
+\caption{v1 flat 16-rule bandit (80 seeds). XOR and Uniform are a statistical tie on accuracy---we do \emph{not} claim an algebraic win here.}
+\label{tab:v1}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Opt Acc \% & Post-Flip Rec & Persev Err & Ambig Picks \\
+\midrule
+\multicolumn{5}{l}{\emph{Structured / opposition flips}}\\
+1D $\varepsilon$-Greedy & 36.94 & 71.4 & 18.2 & 56.0 \\
+Sliding-Window UCB (W=50) & 22.22 & 70.6 & 11.4 & 73.5 \\
+Tuned Discounted TS ($\gamma$=0.98) & 22.44 & 104.0 & 21.7 & 70.0 \\
+Evidential+K + Rand Perm & 46.80 & 51.0 & 14.9 & 50.2 \\
+Evidential+K + Afa $\mathbb{F}_2^4$ XOR & 47.42 & 51.5 & 15.5 & 50.6 \\
+\midrule
+\multicolumn{5}{l}{\emph{Uniform flips}}\\
+1D $\varepsilon$-Greedy & 38.73 & 68.3 & 29.6 & 51.2 \\
+Sliding-Window UCB (W=50) & 22.76 & 72.8 & 14.7 & 70.6 \\
+Tuned Discounted TS ($\gamma$=0.98) & 23.81 & 99.3 & 25.7 & 67.8 \\
+Evidential+K + Rand Perm & 49.89 & 46.5 & 22.7 & 46.5 \\
+Evidential+K + Afa $\mathbb{F}_2^4$ XOR & 48.48 & 49.5 & 22.8 & 47.5 \\
+\bottomrule
+\end{tabular}
+\caption{v2 structured Hamming rewards (80 seeds). Flat XOR $\approx$ Rand Perm (tie). Stationary EMA false alarms: $5.92/300$; stationary opt acc $65.29\%$.}
+\label{tab:v2}
+\end{table}
+
+Unbundling into $(b,d,u)+K$ cuts ambiguous-trap waste and perseveration versus UCB1 (Table~\ref{tab:v1}), but flat $\mathbb{F}_2^4$ XOR does not beat without-replacement coverage when arms are treated as unstructured atoms.
+
+\subsection{v3: bit-factorized scaling and CUSUM phase diagram}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & States & Flat Acc \% & Bit Acc \% & Flat Rec & Bit Rec & DTS \% & SW-UCB \% \\
+\midrule
+4 & 16 & 58.69 & 25.83 & 50.5 & 93.1 & 12.40 & 18.93 \\
+6 & 64 & 11.86 & 12.68 & 130.1 & 107.5 & 2.13 & 1.51 \\
+8 & 256 & 2.47 & 5.81 & 196.0 & 164.3 & 0.36 & 0.40 \\
+\bottomrule
+\end{tabular}
+\caption{v3 residual-RLS bit-factorized agent vs.\ flat / DTS / SW-UCB (40 seeds). Early scaling crossover at $n{=}8$ ($5.81\%$ vs flat $2.47\%$) is \emph{not} a claim that $n{=}8$ is solved.}
+\label{tab:v3}
+\end{table}
+
+Calibrated CUSUM with $\delta=2p(1-p)+0.10$: at $p{=}0.15$, $H{=}1.5$ yields $0.77$ FA$/300$; at $H{=}3.5$, FA$=\mathbf{0.00}$ for $p\in\{0.10,0.15,0.20\}$ with detection delays $\approx 12$--$17$ steps (Figure~\ref{fig:cusum-emp}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig3_cusum_phase.pdf}
+  \caption{Empirical CUSUM FA / detection-delay phase diagram (v3).}
+  \label{fig:cusum-emp}
+\end{figure}
+
+\subsection{v4: Walsh--Hadamard scaling, CUSUM-gated $\mu_3$, hysteretic holonomy}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$n$ & States & V4 Bit \% & V4 Exact \% & V4 Rec & Flat Exact \% & Bit-V3 Exact \% & DTS \% & SW-UCB \% \\
+\midrule
+\multicolumn{9}{l}{\emph{Standard horizon} $\max(150,25n)$}\\
+4 & 16 & 69.14 & 30.55 & 81.2 & 50.56 & 23.70 & 12.79 & 17.77 \\
+6 & 64 & 64.24 & 10.95 & 106.3 & 12.83 & 12.72 & 1.70 & 1.53 \\
+8 & 256 & 62.63 & 3.94 & 167.4 & 3.71 & 5.24 & 0.43 & 0.42 \\
+\midrule
+\multicolumn{9}{l}{\emph{Long horizon} $T_{\mathrm{flip}}=400$}\\
+4 & 16 & 83.39 & 61.53 & 83.7 & 69.94 & 60.15 & 13.24 & 19.75 \\
+6 & 64 & 71.78 & 27.13 & 203.9 & 21.27 & 28.54 & 1.98 & 1.57 \\
+8 & 256 & 64.32 & 8.69 & 308.1 & 2.82 & 7.63 & 0.41 & 0.43 \\
+\bottomrule
+\end{tabular}
+\caption{v4 Walsh--Hadamard scaling (40 seeds). Null: flat $n{=}4$ exact-match still leads. At $n{=}8$ long horizon, exact-match $8.69\%$ vs flat $2.82\%$ with per-bit Hamming $64.32\%$---SNR-limited, not solved. Independence ceiling $p_{\mathrm{exact}}\approx p_{\mathrm{bit}}^8$ gives $0.643^8\approx 2.9\%$; bit correlation boosts empirical exact-match to $8.69\%$. Hierarchical $\mathbb{F}_2^4\times\mathbb{F}_2^4$ under scalar feedback: $2.32\%$ / $4.44\%$ exact (std / long)---register SNR doubling requires separate $(r_L,r_R)$ rewards.}
+\label{tab:v4scale}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig4_v4_scaling.pdf}
+  \caption{v4 scaling curves: per-bit Hamming accuracy, exact-match, and recovery.}
+  \label{fig:v4scale}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Opt Acc \% & Recovery & Persev & Triggers \\
+\midrule
+1D $\varepsilon$-Greedy & 82.51 & 10.7 & 30.6 & 0.0 \\
+1D UCB1 & 72.55 & 29.2 & 90.2 & 0.0 \\
+Discounted TS & 75.40 & 20.8 & 66.5 & 0.0 \\
+Evidential $(b,d,u)$ + $C_3$ Afa & 82.71 & 16.3 & 51.8 & 30.1 \\
+$\mu_3$ + Indicative-Zero (EMA) & 76.35 & 4.3 & 18.4 & 32.7 \\
+$\mu_3$ + ZeroHub + CUSUM gate & \textbf{91.81} & 6.5 & 34.1 & 5.3 \\
+\bottomrule
+\end{tabular}
+\caption{v4 CUSUM-gated $\mu_3$ on cyclic $C_3$ (80 seeds). Ungated EMA $\mu_3$ previously trailed $\varepsilon$-Greedy by accuracy; gating closes that gap while preserving fast recovery and cutting triggers $32.7\to5.3$.}
+\label{tab:v4c3}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Agent & Opt Acc \% & Recovery & mean $|w|$ \\
+\midrule
+1D $\varepsilon$-Greedy & 68.82 & 5.3 & 0.0 \\
+1D UCB1 & 66.83 & 14.7 & 0.0 \\
+Passive (state, tag) & 67.00 & 6.0 & 0.0 \\
+Coupled $\mathbb{R}_{\ge 0}\rtimes C_3$ & \textbf{69.21} & \textbf{3.1} & \textbf{323.0} \\
+\bottomrule
+\end{tabular}
+\caption{v4 hysteretic-loop expressiveness litmus (60 seeds): coupled semidirect steering is the only agent with nonzero holonomy and leads recovery.}
+\label{tab:v4hyst}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig5_c3_and_hysteresis.pdf}
+  \caption{Left: CUSUM-gated $\mu_3$ on $C_3$; right: Coupled $\mathbb{R}_{\ge 0}\rtimes C_3$ vs.\ memoryless/passive baselines.}
+  \label{fig:v4c3hyst}
+\end{figure}
+
+\paragraph{Pre-v4 cyclic baseline (for audit continuity).}
+Before gating, $\mu_3{+}\mathrm{ZeroHub}$ recovered in $4.2$ steps with perseveration $16.6$ but trailed $\varepsilon$-Greedy accuracy ($76.31\%$ vs $83.54\%$)---exactly the stability--flexibility tax that Table~\ref{tab:v4c3} closes.
+
+\input{sections/sec_limitations}
+
+\section*{Acknowledgments}
+
+Ideation Camp specialist drafts (Logician, Mathematician, Physicist, Philosopher, Psychologist) were integrated here; empirical numbers are solely from the reproducible suite in \citep{okoene2026afa}. We thank NumPy, Matplotlib, and pytest maintainers.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
