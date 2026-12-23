@@ -1,0 +1,100 @@
+% Section 2: Formal Logical Specification, Expressiveness, and Countermodels
+% Author: Logician (Ideation Camp) --- ready for inclusion in paper/main.tex
+
+\section{Formal Logical Specification and Expressiveness}
+\label{sec:formal-logic}
+
+To separate rigorous structure from informal metaphor, we formalize the progression from the three-ray ``pleccative'' intuition to our two-layer neurosymbolic architecture. We establish four formal results: (i) why scalar zero collapses logically distinct epistemic states, (ii) why naive three-ray arithmetic fails associativity and bifurcates into two incompatible formal structures, (iii) when fusing identity and intention into a single algebraic object yields genuine formal expressiveness rather than syntactic sugar, and (iv) the exact failure modes (countermodels) of the resulting conflict-gated architecture.
+
+\subsection{The Three-Way Collapse of Classical Scalar Zero}
+
+In classical first-order algebra over $(\mathbb{R}, +, \cdot, 0)$, the uniqueness of the additive identity is a direct theorem of the identity axiom $\forall x\,(x + 0 = x)$ and commutativity: if $0'$ is any second neutral element, then $0 = 0 + 0' = 0'$. Consequently, any one-dimensional signed representation collapses three logically and epistemically distinct states onto the single point $0$:
+\begin{enumerate}
+    \item \textbf{Absence (Ignorance):} No observations supporting either polarity ($e^+ = 0, e^- = 0$).
+    \item \textbf{Dynamic Equilibrium (Conflict):} High opposing evidence canceling in net expectation ($e^+ = e^- \gg 0$).
+    \item \textbf{Inapplicability / Regime Openness:} The active rule predicate is undefined or undergoing structural shift.
+\end{enumerate}
+
+The same collapse occurs in three-valued logics with a single truth ordering, such as Kleene's strong three-valued logic $\mathbf{K}_3$ and {\L}ukasiewicz's $\mathbf{L}_3$, where the third value $U$ is a fixed point of negation ($\neg U = U$) that conflates \emph{neither true nor false} (absence) with \emph{both true and false} (conflict).
+
+\begin{definition}[Continuous Bilattice and Evidential Simplex]
+\label{def:bilattice}
+Let $\mathcal{B} = [0,1] \times [0,1]$ be the continuous Belnap--Ginsberg bilattice equipped with two partial orders on pairs $(t, f)$ of positive and negative support:
+\begin{align}
+    (t_1, f_1) \le_t (t_2, f_2) &\iff t_1 \le t_2 \;\land\; f_1 \ge f_2 \quad \text{(truth ordering)}, \\
+    (t_1, f_1) \le_k (t_2, f_2) &\iff t_1 \le t_2 \;\land\; f_1 \le f_2 \quad \text{(knowledge ordering)}.
+\end{align}
+The diagonal $\Delta_{\mathrm{neu}} = \{(x, x) \mid x \in [0,1]\}$ forms a one-dimensional \emph{neutral axis with magnitude}: $(0,0)$ encodes pure absence (\textsc{Neither}), $(1,1)$ encodes maximal contradiction (\textsc{Both}), and all points on $\Delta_{\mathrm{neu}}$ project to $0$ under the scalar readout $\pi(t, f) = t - f$.
+\end{definition}
+
+In Subjective Logic (J\o{}sang), normalizing evidence counts $(r, s)$ with prior weight $W > 0$ maps $(r, s)$ onto the two-dimensional simplex
+\[
+    \Delta^2 = \{(b, d, u) \in [0,1]^3 \mid b + d + u = 1\}, \qquad
+    b = \frac{r}{r+s+W},\;\; d = \frac{s}{r+s+W},\;\; u = \frac{W}{r+s+W},
+\]
+with scalar digital-twin projection $\pi(b, d, u) = b - d \in [-1, 1]$. Here $u$ explicitly tracks epistemic ignorance (absence), while Dempster's conflict mass between prior opinion $(b_{\mathrm{old}}, d_{\mathrm{old}}, u_{\mathrm{old}})$ and incoming evidence $(b_{\mathrm{new}}, d_{\mathrm{new}}, u_{\mathrm{new}})$,
+\[
+    K_t = b_{\mathrm{old}} d_{\mathrm{new}} + d_{\mathrm{old}} b_{\mathrm{new}},
+\]
+separates stationary equilibrium from abrupt contradiction.
+
+\subsection{Bifurcation of Three-Ray (``Pleccative'') Arithmetic}
+
+Let $T_3 = (\{+, -, |\} \times \mathbb{R}_{>0}) \cup \{0\}$ denote the topological tripod formed by gluing three positive rays at $0$.
+
+\begin{proposition}[Non-Associativity of 1D Tug-of-War Addition]
+\label{prop:non-assoc}
+Under symmetric cancellation on $T_3$ where unlike arms subtract magnitudes and retain the larger arm's sign, addition $+_{T}$ is not associative.
+\end{proposition}
+\begin{proof}[Countermodel]
+Consider $a = (-3)$, $b = (+5)$, and $c = (|4)$. Then
+\[
+    ((-3) +_T (+5)) +_T (|4) = (+2) +_T (|4) = (|2),
+\]
+whereas
+\[
+    (-3) +_T ((+5) +_T (|4)) = (-3) +_T (+1) = (-2).
+\]
+Since $(|2) \neq (-2)$, associativity fails.
+\end{proof}
+
+Restoring algebraic closure forces a strict bifurcation into two distinct formal structures:
+\begin{enumerate}
+    \item \textbf{Three-Way Symmetry (Non-Neutral):} Replacing the two-element sign group $\mu_2 = \{+1, -1\}$ with the cyclic cube roots of unity $\mu_3 = \{1, \omega, \omega^2\}$ ($\omega = e^{2\pi i/3}$, $1 + \omega + \omega^2 = 0$) lifts $T_3$ into the Eisenstein ring $\mathbb{Z}[\omega] \subset \mathbb{C}$. Closure, commutativity, and associativity are restored, but all three rays are symmetric peers; none functions as a neutral axis.
+    \item \textbf{Structured Neutrality (Asymmetric):} Preserving a distinguished neutral dimension requires leaving 1D sign groups for a 2D evidential space ($\mathcal{B}$ or $\Delta^2$), where neutrality is a predicate/subspace ($\ker(\pi)$) rather than a third symmetric polarity.
+\end{enumerate}
+
+\subsection{Indicative Zero and the Formal Expressiveness Criterion}
+
+At a 3-way junction $0 \in T_3$, crossing $0$ from $(-4)$ by $+8$ is logically non-deterministic because two exit arms ($+$ and $|$) remain. To make crossing $0$ deterministic without lifting to $\mathbb{C}$, one introduces an \emph{indicative zero} (\texttt{ZeroHub}) and equips each term with an intention tag $x = (\mathrm{arm}, m, \mathrm{dest})$ where $\mathrm{arm} \in \{+, -, |\}$, $m \ge 0$, and $\mathrm{dest} \in \{+, -, |, ?\}$.
+
+Does fusing identity $(\mathrm{arm}, m)$ and intention $\mathrm{dest}$ into one algebraic object add \emph{formal expressiveness}, or is it merely evocative notation? We resolve this via Felleisen's macro-expressiveness and type-theoretic reducibility.
+
+\begin{theorem}[Expressiveness Criterion for Fused Identity--Intention Algebras]
+\label{thm:expressiveness}
+Let $\mathcal{A} = (S, \oplus)$ be an algebraic system over tuples $x = (v, d) \in V \times D$ combining a state $v$ and a routing disposition $d$.
+\begin{enumerate}
+    \item \textbf{Extensional (Computability) Equivalence:} Every transition system over $\mathcal{A}$ is bisimilar to a separated state-policy machine over $V \times \Pi$; fusion yields no hyper-Turing computability.
+    \item \textbf{Algebraic / Intensional Reducibility (Syntactic Sugar):} If composition acts componentwise as $(v_1, d_1) \oplus (v_2, d_2) = (v_1 \oplus_V v_2, \, d_1 \oplus_D d_2)$ with $d$ inspected only externally at $0$, then $\mathcal{A}$ splits as a direct product $V \times D$ and is formally reducible to separated registers.
+    \item \textbf{Genuine Formal Expressiveness:} $\mathcal{A}$ achieves non-trivial algebraic expressiveness if and only if composition is \emph{coupled}---as in a semidirect product $V \rtimes_\phi D$ or a non-commutative path groupoid---such that (a) magnitude and steering transform each other intrinsically during composition, (b) invalid unrouted zero-crossings are syntactically unrepresentable (local type safety), and (c) closed loops around $0$ accumulate a non-trivial commutator/holonomy invariant $(x \oplus a) \oplus b \neq (x \oplus b) \oplus a$ that encodes regime history.
+\end{enumerate}
+\end{theorem}
+
+By Theorem~\ref{thm:expressiveness}, a bare tagged tuple $(\mathrm{arm}, m, \mathrm{dest})$ whose $\mathrm{dest}$ only fires inside an external \texttt{if}-statement at \texttt{ZeroHub} is useful engineering notation, not a new expressive algebra. Coupling steady-state confirmation mass directly into the rotation/switching threshold (e.g., CUSUM-damped inertia in $\mathbb{R}_{\ge 0} \rtimes C_3$) crosses the boundary into coupled non-commutative dynamics.
+
+\subsection{Two-Layer Exploratory Logic and Explicit Countermodels}
+
+Pre-declaring a fixed destination $\mathrm{dest} \neq ?$ on inputs begs the question in open-ended discovery: it presupposes the target branch before inference runs. Our architecture resolves this circularity by separating two logical layers:
+\begin{itemize}
+    \item \textbf{Upstairs (Abductive / Defeasible Exploration over $\mathbb{F}_2^n$):} Inspired by Igbo \emph{Afa} ($16 \times 16 = 256$ states in $\mathbb{F}_2^8$) and \emph{Ezumezu} complementary synthesis, provisional hypotheses are explored inside a closed, self-inverse finite abelian group $(\mathbb{F}_2^n, \oplus)$ where $x \oplus x = 0$. Crucially, the group structure yields an $O(n)$ vs.\ $\Omega(2^n)$ advantage \emph{only when} the environment's reward predicate respects bit-wise compositional structure (turning flat propositional atoms into compositional Boolean literals).
+    \item \textbf{Middle (Calibrated Conflict Gate):} A Page CUSUM accumulator $S_t = \max(0, S_{t-1} + K_t - \delta)$ with drift $\delta > 2p(1-p)$ separates stationary Bernoulli noise from structural regime shifts.
+    \item \textbf{Downstairs (Digital-Twin Projection):} Stabilized beliefs project onto $\mathbb{R}$ via $\pi(b, d, u) = b - d$.
+\end{itemize}
+
+\paragraph{Explicit Countermodels (Where the Architecture Fails).}
+To ensure falsifiability, we state three exact regimes where the formal guarantees break:
+\begin{enumerate}
+    \item \textbf{Unstructured (Needle-in-a-Haystack) Predicates:} If the reward function over $\mathbb{F}_2^n$ has zero Hamming-distance correlation with bit attributes, $\mathbb{F}_2^n$ XOR reduces to flat without-replacement search with an unbreakable $\Omega(2^n)$ lower bound.
+    \item \textbf{High Aleatoric Noise Crossing the Drift Floor:} When stationary reward flip noise $p$ exceeds the calibrated drift assumption ($2p(1-p) \ge \delta$), $K_t$ triggers false alarms (monitor collapse), degrading steady-state accuracy below naive scalar baselines.
+    \item \textbf{Gradual Drift Below $\delta$:} If the environment shifts continuously at a rate whose per-step conflict stays below $\delta$, the CUSUM accumulator remains pinned near $0$ and fails to trigger exploration.
+\end{enumerate}

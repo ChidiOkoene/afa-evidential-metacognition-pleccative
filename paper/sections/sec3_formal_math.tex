@@ -1,0 +1,149 @@
+% ============================================================================
+% Formal Mathematics Section for arXiv Preprint
+% Authored by: Mathematician (Ideation Camp)
+% Ready to \input{} into paper/main.tex (requires amsmath, amssymb, amsthm)
+% ============================================================================
+
+\section{Formal Mathematical Foundations}
+\label{sec:formal-math}
+
+We formalize the structural bifurcation that arises when one attempts to extend the signed real line $(\mathbb{R}, +, \cdot)$ with a third signed branch (colloquially termed \emph{pleccative numbers}, $|n$). Rather than treating the three-arm tripod as a single algebraic object, we prove that naive one-dimensional three-ray arithmetic violates closure and associativity, forcing a canonical split into two distinct two-dimensional structures: (i) three-way cyclic symmetry via the Eisenstein integers $\mathbb{Z}[\omega] \subset \mathbb{C}$, and (ii) structured neutrality with magnitude via the pre-Grothendieck pair cone $\mathbb{R}_{\ge 0}^2$ and its normalized projection onto the $2$-simplex $\Delta^2$. We then establish the stationary false-alarm floor for CUSUM-gated Dempster conflict, the information-theoretic scaling separation over $\mathbb{F}_2^n$, and the semidirect-product criterion for coupled identity--intention steering.
+
+\subsection{Bifurcation of the Three-Ray Tripod}
+
+Let $\mathcal{T}_3 = \{0\} \sqcup \bigsqcup_{a \in S} (\{a\} \times \mathbb{R}_{>0})$ denote the topological $3$-arm tripod glued at the origin $0$, where $S = \{+, -, |\}$ is the set of branch labels. Any point on $\mathcal{T}_3 \setminus \{0\}$ is written $(a, m)$ with arm $a \in S$ and magnitude $m > 0$.
+
+\begin{definition}[Indicative-Zero Routing Addition]
+\label{def:routing-add}
+Define an \emph{intentional step} as a pair $(m, \to d) \in \mathbb{R}_{>0} \times S$ encoding a translation of magnitude $m$ directed toward destination arm $d$. The routing action $\oplus_0 : \mathcal{T}_3 \times (\mathbb{R}_{>0} \times S) \to \mathcal{T}_3$ through the origin hub $0$ is defined by:
+\begin{equation}
+(a, r) \oplus_0 (m, \to d) =
+\begin{cases}
+(a, r + m), & \text{if } a = d, \\
+(a, r - m), & \text{if } a \neq d \text{ and } r > m, \\
+0, & \text{if } a \neq d \text{ and } r = m, \\
+(d, m - r), & \text{if } a \neq d \text{ and } r < m,
+\end{cases}
+\end{equation}
+with $0 \oplus_0 (m, \to d) = (d, m)$.
+\end{definition}
+
+\begin{theorem}[Non-Commutativity and Non-Associativity of Tripod Routing]
+\label{thm:tripod-nonassoc}
+The routing operation $\oplus_0$ on $\mathcal{T}_3$ is neither commutative nor associative. Consequently, no binary operation on $\mathcal{T}_3$ that preserves outward ray addition and routes arbitrary zero-crossings by destination admits a group structure on $\mathcal{T}_3$.
+\end{theorem}
+
+\begin{proof}
+Consider the initial state $x = (-, 4) \in \mathcal{T}_3$ and two intentional steps $\alpha = (3, \to |)$ and $\beta = (5, \to +)$. Applying $\alpha$ then $\beta$ yields
+\[
+\bigl((-, 4) \oplus_0 (3, \to |)\bigr) \oplus_0 (5, \to +)
+= (-, 1) \oplus_0 (5, \to +)
+= (+, 4).
+\]
+Reversing the order yields
+\[
+\bigl((-, 4) \oplus_0 (5, \to +)\bigr) \oplus_0 (3, \to |)
+= (+, 1) \oplus_0 (3, \to |)
+= (|, 2) \neq (+, 4),
+\]
+establishing non-commutativity. For non-associativity, observe that starting from $0$ with $\alpha = (3, \to |)$ and $\gamma = (3, \to +)$ gives $(0 \oplus_0 \alpha) \oplus_0 \gamma = (|, 3) \oplus_0 (3, \to +) = 0$, whereas starting from $x = (-, 4)$ gives
+\[
+\bigl((-, 4) \oplus_0 \alpha\bigr) \oplus_0 \gamma = (-, 1) \oplus_0 (3, \to +) = (+, 2) \neq (-, 4) = (-, 4) \oplus_0 0.
+\]
+Hence no single step $\alpha \star \gamma$ can represent the composite action independently of the starting state $x$.
+\end{proof}
+
+\begin{remark}[Two Canonical Two-Dimensional Lifts]
+\label{rem:two-lifts}
+Restoring algebraic closure forces $\mathcal{T}_3$ off the $1$-complex into $\mathbb{R}^2$ along one of two structurally opposite paths:
+\begin{enumerate}
+    \item \textbf{Three-way symmetry ($\mathbb{Z}[\omega] \subset \mathbb{C}$):} Replace the binary sign group $\mu_2 = \{+1, -1\}$ by the cyclic group of cube roots of unity $\mu_3 = \{1, \omega, \omega^2\}$ with $\omega = e^{2\pi i / 3}$ and $1 + \omega + \omega^2 = 0$. The three rays are symmetric peers (ternary polarity); addition $1 + \omega = -\omega^2$ exits the tripod and spans the full Eisenstein lattice $\mathbb{Z}[\omega]$, yielding a commutative, associative Euclidean domain.
+    \item \textbf{Structured neutrality with magnitude ($\mathbb{R}_{\ge 0}^2$ and $\Delta^2$):} In any group, the additive identity $0$ is unique ($0 = 0 + 0' = 0'$). To obtain a non-trivial \emph{class} of neutral elements carrying intensity, we retain the pre-Grothendieck commutative monoid $\mathbb{R}_{\ge 0} \times \mathbb{R}_{\ge 0}$ of $(\text{positive}, \text{negative})$ evidence pairs $(p, n)$ \emph{prior} to quotienting by the Grothendieck map $\varphi(p, n) = p - n$. The kernel $\ker(\varphi) = \Delta = \{(t, t) : t \ge 0\}$ is a full neutral ray distinguishing \emph{absence} $(0, 0)$ from \emph{dynamic equilibrium / conflict} $(t, t)$ for $t > 0$. Normalizing against an explicit epistemic mass $u \ge 0$ yields the $2$-simplex (Subjective Logic)
+    \begin{equation}
+    \Delta^2 = \bigl\{(b, d, u) \in \mathbb{R}_{\ge 0}^3 : b + d + u = 1\bigr\},
+    \qquad \pi(b, d, u) = b - d \in [-1, 1],
+    \end{equation}
+    where the readout functional $\pi : \Delta^2 \to \mathbb{R}$ projects the two-dimensional epistemic state onto the $1$-dimensional real line while keeping $\ker(\pi) = \{(t, t, 1 - 2t) : t \in [0, \tfrac{1}{2}]\}$ a full neutral segment rather than a point.
+\end{enumerate}
+\end{remark}
+
+\subsection{Stationary Conflict Floor and Calibrated CUSUM Gate}
+
+Let an agent maintain a decayed Subjective Logic opinion $(b_t, d_t, u_t) \in \Delta^2$ on a binary-reward rule whose true stationary success probability is $1 - p$ (flip/noise rate $p \in (0, \tfrac{1}{2})$). Upon observing a binary outcome $y_t \in \{0, 1\}$ encoded as a singleton observation opinion $(b_{\text{obs}}, d_{\text{obs}}) = (y_t, 1 - y_t)$, the instantaneous Dempster conflict mass is
+\begin{equation}
+K_t = b_{t-1} d_{\text{obs}} + d_{t-1} b_{\text{obs}} = b_{t-1}(1 - y_t) + d_{t-1} y_t.
+\end{equation}
+
+\begin{theorem}[Stationary Conflict Floor and CUSUM False-Alarm Bound]
+\label{thm:cusum-bound}
+Suppose the environment is stationary with Bernoulli noise rate $p \in (0, \tfrac{1}{2})$, and the agent's decayed opinion concentrates around $(b, d, u) \approx (1 - p, p, 0)$ (low epistemic uncertainty $u \ll 1$). Then:
+\begin{enumerate}
+    \item The expected stationary conflict equals
+    \begin{equation}
+    \mathbb{E}[K_t] = (1 - p)\cdot p + p \cdot (1 - p) = 2p(1 - p).
+    \end{equation}
+    \item Define the Page CUSUM conflict accumulator with drift $\delta$ and threshold $H > 0$:
+    \begin{equation}
+    S_0 = 0, \qquad S_t = \max\bigl(0,\, S_{t-1} + K_t - \delta\bigr).
+    \end{equation}
+    Whenever $\delta > 2p(1 - p)$, the increment $X_t = K_t - \delta$ has strictly negative mean $\mu_0 = 2p(1 - p) - \delta < 0$ and bounded support $X_t \in [-\delta, 1 - \delta]$. By Cram\'er--Lundberg / Siegmund's bound, the stationary Average Run Length to false alarm satisfies
+    \begin{equation}
+    \mathrm{ARL}_0(H) = \mathbb{E}_0[\tau_H] \ge \exp(\lambda^* H),
+    \end{equation}
+    where $\lambda^* > 0$ is the unique positive root of the moment generating equation $\mathbb{E}_0[e^{\lambda X_t}] = 1$ (specifically, $\lambda^* \ge 2(\delta - 2p(1-p))$ by Hoeffding's lemma).
+    \item Conversely, after a silent regime flip reversing the rule ($1 - p \mapsto p$), the post-flip expected conflict jumps to $\mathbb{E}_1[K_t] = (1 - p)^2 + p^2 = 1 - 2p(1 - p)$. Provided $\delta < 1 - 2p(1 - p)$ (which holds for any $p < \tfrac{1}{2}$ with $\delta \in (2p(1-p),\, 1 - 2p(1-p))$), the post-flip drift is strictly positive ($\mu_1 = 1 - 2p(1-p) - \delta > 0$), giving expected detection delay
+    \begin{equation}
+    \mathbb{E}_1[\tau_H] = \mathcal{O}\!\left(\frac{H}{1 - 2p(1 - p) - \delta}\right).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under stationarity with $y_t \sim \mathrm{Bernoulli}(1 - p)$ independent of $(b_{t-1}, d_{t-1}) = (1 - p, p)$, direct expectation gives $\mathbb{E}_0[K_t] = (1-p)\mathbb{P}(y_t=0) + p\mathbb{P}(y_t=1) = 2p(1-p)$. Since $K_t \in [0, 1]$ is bounded with mean $2p(1-p) < \delta$, Hoeffding's lemma gives $\mathbb{E}_0[e^{\lambda(K_t - \delta)}] \le \exp\bigl(\lambda(2p(1-p) - \delta) + \tfrac{\lambda^2}{8}\bigr) \le 1$ for $\lambda \in (0, 8(\delta - 2p(1-p))]$, guaranteeing a unique positive root $\lambda^* > 0$ of $\mathbb{E}_0[e^{\lambda X_t}] = 1$. By Wald's likelihood-ratio identity on the stopped martingale $M_t = \exp(\lambda^* S_t)$, the expected time to hit $H$ grows at least exponentially as $e^{\lambda^* H}$. Under a post-flip distribution $y_t \sim \mathrm{Bernoulli}(p)$, $\mathbb{E}_1[K_t] = (1-p)^2 + p^2 = 1 - 2p(1-p) > \delta$, so $S_t$ is a positively drifting random walk with mean increment $\mu_1 > 0$; by Wald's identity, $\mathbb{E}_1[\tau_H] \le (H + 1)/\mu_1 = \mathcal{O}(H/\mu_1)$.
+\end{proof}
+
+\subsection{Information-Theoretic Scaling over $\mathbb{F}_2^n$ and the SNR Boundary}
+
+Let the hidden symbolic rule be a bitstring $x^* \in \mathbb{F}_2^n$ ($2^n$ total states; $n=4$ yields $16$ signs, $n=8$ yields the $256$-state Igbo \emph{Afa} space $\mathbb{F}_2^4 \times \mathbb{F}_2^4$).
+
+\begin{theorem}[Flat vs.\ Bit-Factorized Recovery Complexity and SNR Ceiling]
+\label{thm:f2n-scaling}
+Consider querying rules $x \in \mathbb{F}_2^n$ under Bernoulli observation noise $p \in [0, \tfrac{1}{2})$:
+\begin{enumerate}
+    \item \textbf{Needle-in-a-haystack lower bound:} If the expected reward is $r(x) = (1 - p)\mathbf{1}[x = x^*] + p\mathbf{1}[x \neq x^*]$, then by symmetry over $\mathbb{F}_2^n$, any algorithm---including $\mathbb{F}_2^n$ XOR sweeps and random without-replacement permutation---requires $\Omega(2^n)$ queries to identify $x^*$.
+    \item \textbf{Linear Hamming-reward separation:} If the expected reward respects the Hamming geometry of $\mathbb{F}_2^n$,
+    \begin{equation}
+    r(x) = p + (1 - 2p)\left(1 - \frac{d_H(x, x^*)}{n}\right)
+    = \frac{1}{2} + \frac{1 - 2p}{2n} \sum_{i=1}^n s_i(x)\, s_i(x^*),
+    \end{equation}
+    where $s_i(x) = (-1)^{x_i} \in \{-1, +1\}$, then each single-bit mismatch changes expected reward by $\Delta p = \frac{1 - 2p}{n}$. Querying with orthogonal Walsh--Hadamard / $\mathbb{F}_2^n$ masks estimates all $n$ coordinates simultaneously with variance $\mathcal{O}(1/T)$, yielding exact recovery with probability $1 - \eta$ in
+    \begin{equation}
+    T = \mathcal{O}\!\left(\frac{n^2 \log(n/\eta)}{(1 - 2p)^2}\right) \text{ pulls}
+    \quad \text{(polynomial in } n \text{ vs.\ } \Omega(2^n) \text{ flat search).}
+    \end{equation}
+    \item \textbf{Hierarchical $\mathbb{F}_2^4 \times \mathbb{F}_2^4$ SNR gain:} At $n = 8, p = 0.15$, the per-bit signal is $\Delta p = 0.70 / 8 = 0.0875$, explaining why a short $200$-step horizon starves exact $8$-bit recovery. Factoring $\mathbb{F}_2^8$ into two coupled $4$-bit registers ($\mathbb{F}_2^4 \times \mathbb{F}_2^4$, mirroring \emph{Afa}'s left/right chaplet structure) with register-level feedback doubles per-bit signal to $\Delta p_4 = 0.70 / 4 = 0.175$, reducing the required sample complexity per register by a factor of $4$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Coupled Semidirect-Product Steering and Holonomy Expressiveness}
+
+To distinguish \emph{merely evocative} tagging from \emph{formally expressive} algebra (the Hamilton--Grassmann criterion), compare two algebraic representations of an intentional pleccative state:
+
+\begin{definition}[Product Tagging vs.\ Coupled Semidirect Steering]
+\label{def:semidirect}
+Let $C_3 = \langle \omega \mid \omega^3 = 1 \rangle$ act on the three arms $\{+, -, |\}$.
+\begin{itemize}
+    \item A \textbf{product type} $(r, d) \in \mathbb{R}_{\ge 0} \times C_3$ composes componentwise: $(r_1, d_1) \cdot (r_2, d_2) = (r_1 + r_2, d_2)$. Here $r$ and $d$ decouple completely; the object is strictly reducible to two independent registers.
+    \item A \textbf{coupled semidirect / hysteretic operator} acts on $(m, \theta, S) \in \mathbb{R}_{\ge 0} \times C_3 \times \mathbb{R}_{\ge 0}$ (magnitude, phase arm, and CUSUM conflict inertia $S$) via
+    \begin{equation}
+    \Phi_{(k, \phi)}(m, \theta, S) =
+    \begin{cases}
+    \bigl(\gamma m + (1 - k),\; \theta,\; \max(0, S + k - \delta)\bigr), & \text{if } S + k - \delta < H, \\
+    \bigl(0,\; \omega \cdot \theta,\; 0\bigr), & \text{if } S + k - \delta \ge H,
+    \end{cases}
+    \end{equation}
+    where $k \in [0, 1]$ is instantaneous conflict and $H > 0$ is the CUSUM inertia barrier.
+\end{itemize}
+\end{definition}
+
+Under $\Phi$, magnitude $m$ (confirmation inertia) and phase $\theta \in C_3$ (steering intention) are bidirectionally coupled through $S$: low-conflict steady-state steps accumulate confirmation while damping spurious $\omega$-rotations, whereas sustained post-flip conflict breaches $H$, resets inertia at \texttt{ZeroHub}, and rotates the phase by $120^\circ$ ($\omega \cdot \theta$). Crucially, closed observation loops that cross $H$ accumulate a non-trivial \textbf{winding number} $W \in \mathbb{Z}_3$ (path holonomy) that memoryless commutative scalars erase.

@@ -1,15 +1,15 @@
 # Launch post (single)
 
-Your metacognitive layer still does \(-4+8=+4\) on a line.
+Your metacognitive layer still does \(-4+8=+4\) on a line—and after a silent flip it either perseverates or thrash-fires, because absence, conflict, and openness all collapse to the same `0`.
 
-We open-sourced a neurosymbolic twin that treats **zero as a 3-way router** (Indicative Zero), couples Subjective Logic conflict \(K\) to **calibrated CUSUM**, and explores \(\mathbb{F}_2^n\) with Igbo *Afa*-style XOR + Walsh–Hadamard probes.
+We open-sourced a neurosymbolic twin that unbundles scalar zero into Subjective Logic \((b,d,u)+K\), gates regime change with **calibrated CUSUM** (\(\delta=2p(1-p)+\mathrm{margin}\); **FA = 0.00 / 300** at \(H=3.5\)), and explores \(\mathbb{F}_2^n\) with Walsh–Hadamard / hierarchical *Afa* probes—reserving Coupled \(\mathbb{R}_{\ge 0}\rtimes C_3\) for regimes that need holonomy.
 
-Pleccative arithmetic · μ₃ Eisenstein · holonomy on \(\mathbb{R}_{\geq 0}\rtimes C_3\).
-
-Benchmarks v1–v4 (numbers landing soon): **CUSUM-gated μ₃+ZeroHub reaches 91.81% opt acc (vs ε-Greedy 82.51%; EMA μ₃ 76.35%) with recovery 6.5 steps and 5.3 mean triggers (EMA μ₃: 4.3 rec, 32.6 trig)** on cyclic \(C_3\); honest nulls at flat \(n{=}4\) and \(n{=}8\) SNR.
+**Verified v4:** CUSUM-gated μ₃ hits **91.81%** on cyclic \(C_3\) (ε-Greedy **82.51%**) while cutting triggers **32.6 → 5.3**; Coupled recovery **3.1** steps with nonzero winding; \(n=8\) long per-bit **64.32%** / exact **8.69%**. Honest nulls: flat \(n=4\) still wins exact-match; \(n=8\) exact remains SNR-limited.
 
 Break our algebra or improve the drift:  
 https://github.com/ChidiOkoene/afa-evidential-metacognition-pleccative
+
+X article: `docs/x_article.md` · Medium: `docs/medium_article.md` · Paper: `paper/main.tex`
 
 ---
 
@@ -17,58 +17,43 @@ https://github.com/ChidiOkoene/afa-evidential-metacognition-pleccative
 
 ## 1/5
 
-Hot take: if your “uncertainty” is just a small number near 0 on the real line, you’ve already **collapsed** \(+\), \(-\), and “don’t know.”
+Hot take: if your “uncertainty” is just a small number near `0` on the real line, you’ve already **collapsed** absence, conflict, and “don’t know.”
 
-Non-stationary bandits punish that—silent flips look like noise; ambiguity looks like weak belief.
-
-We built a reproducible stack that refuses scalar annihilation. Thread 🧵
+Silent flips look like noise; ambiguity looks like weak belief. We built a reproducible stack that refuses scalar annihilation. Thread 🧵
 
 ## 2/5
 
-**Pleccative numbers** = 3-ray Y + intentional `dest` (`?` = not committed).
+The viral “pleccative” 3-ray meme diagnoses the cramp—but literal 1D Y-arithmetic fails associativity:
 
-**Indicative Zero** (`ZeroHub`): crossing 0 **routes** overshoot (or branches)—no silent \(-4+8\to+4\).
+\((-3+5)+|4 \neq -3+(5+|4)\).
 
-Snap-Y fails associativity: \((-3+5)+|4 \neq -3+(5+|4)\).
-
-Exact lifts: μ₃ in \(\mathbb{Z}[\omega]\) and \((b,d,u)\) simplex.
+Real lifts: μ₃ in \(\mathbb{Z}[\omega]\), \((b,d,u)\) simplex + Dempster \(K\), and—when path matters—Coupled \(\mathbb{R}_{\ge 0}\rtimes C_3\).
 
 ## 3/5
 
 **Neurosymbolic twin**
 
 • Downstairs: 1D readout from Subjective Logic  
-• Mezzanine: Dempster \(K\) → CUSUM, \(\delta=2p(1-p)+\mathrm{margin}\)  
-• Upstairs: \(\mathbb{F}_2^n\) *Afa* explorer, WH probes at \(n=8\)
+• Mezzanine: \(K\) → CUSUM, \(\delta=2p(1-p)+\mathrm{margin}\) (FA **0.00**/300 at \(H=3.5\))  
+• Upstairs: \(\mathbb{F}_2^n\) *Afa* / Walsh–Hadamard; hard RLS reset on fire  
 
-On alarm: ω-rotate μ₃, reset RLS, re-probe.
+On alarm: ω-rotate μ₃ or re-probe—gated so plateaus don’t thrash.
 
 ## 4/5
 
-We ran v1–v4 bandits (tables filling: **| Agent | Opt Acc % | Post-Flip Rec | Persev Err | Ambig Picks |
-|-------|----------:|----------:|----------:|----------:|
-| 1D ε-Greedy | 60.34 | 42.4 | 30.0 | 98.1 |
-| 1D UCB1 | 50.76 | 60.3 | 84.4 | 100.5 |
-| Discounted TS (Bayesian) | 41.68 | 71.7 | 55.9 | 82.5 |
-| Evidential+K (Uniform Ablation) | 68.87 | 26.9 | 20.4 | 56.2 |
-| Evidential+K + Afa F2^4 XOR | 68.62 | 25.2 | 19.4 | 56.4 |** … **| Agent | Opt Acc % | Recovery | |winding| |
-|-------|----------:|----------:|----------:|
-| 1D ε-Greedy | 68.82 | 5.3 | 0.0 |
-| 1D UCB1 | 66.83 | 14.7 | 0.0 |
-| Passive (state, tag) | 67.00 | 6.0 | 0.0 |
-| Coupled ℝ≥0 ⋊ C₃ | 69.21 | 3.1 | 323.0 |**).
+**v4 punchlines (reproducible):**  
+• CUSUM-gated μ₃: **91.81%** vs ε-Greedy **82.51%**; triggers **32.6 → 5.3**  
+• Coupled hysteretic loop: **69.21%** / recovery **3.1** / nonzero holonomy  
+• \(n=8\) long: per-bit **64.32%**, exact **8.69%** (~3× flat)
 
-**Honest limits (no hype):**  
-• Flat \(n{=}4\): **at n=4 standard, flat exact-match 50.56% beats Walsh–Hadamard V4 30.55% (V4 bit-acc still 69.14%)** — \(O(2^n)\) still hurts when \(n\) is tiny.  
-• \(n{=}8\) SNR: **at n=8 standard, V4 exact 3.94% vs flat 3.71% (bit-acc 62.63%; long-horizon exact 8.69% vs flat 2.82%) — O(n) helps but exact-match remains SNR-limited** — thin per-bit signal is thin.  
-• Wins cluster where symmetry matches: **CUSUM-gated μ₃+ZeroHub reaches 91.81% opt acc (vs ε-Greedy 82.51%; EMA μ₃ 76.35%) with recovery 6.5 steps and 5.3 mean triggers (EMA μ₃: 4.3 rec, 32.6 trig)**, hysteresis **Coupled ℝ≥0 ⋊ C₃ leads hysteretic loop at 69.21% acc / 3.1 recovery vs ε-Greedy 68.82% / 5.3 (unique nonzero mean |winding|=323.0)**.
+**Honest limits:** flat \(n=4\) exact still leads; \(n=8\) exact SNR-limited; v1/v2 XOR ≈ Uniform/Rand Perm (ties).
 
 ## 5/5
 
-Code, figures, pytest algebra suite, `python -m benchmarks.run_all`:
+Code, figures (`figures/`, `figures/camp/`), pytest algebra suite, `python -m benchmarks.run_all`:
 
 https://github.com/ChidiOkoene/afa-evidential-metacognition-pleccative
 
-Want to break `ZeroHub` routing or suggest a better conflict drift? **Technical critique invited** — issues/PRs.
+Want to break ZeroHub routing or suggest a better conflict drift? **Technical critique invited.**
 
-Paper skeleton: `paper/main.tex`
+Paper: `paper/main.tex` · Medium: `docs/medium_article.md` · X article: `docs/x_article.md`
