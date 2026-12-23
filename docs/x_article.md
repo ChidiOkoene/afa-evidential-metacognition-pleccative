@@ -39,7 +39,7 @@ The calibrated CUSUM phase diagram (FA vs detection delay) lives in the Medium d
 
 Reproduce: `python -m benchmarks.run_all`
 
-**CUSUM-gated μ₃ on cyclic C₃ (80 seeds):** **91.81%** opt acc vs ε-Greedy **82.51%**, triggers **32.6 → 5.3**, recovery **6.5** steps. Ungated EMA μ₃ previously trailed (**76.35%**)—gating closes the tax.
+**CUSUM-gated μ₃ on cyclic C₃ (80 seeds):** **91.81%** opt acc vs ε-Greedy **82.51%**, triggers **32.7 → 5.3**, recovery **6.5** steps. Ungated EMA μ₃ previously trailed (**76.35%**)—gating closes the tax.
 
 **Coupled ℝ≥₀ ⋊ C₃ hysteretic loop (60 seeds):** **69.21%** acc, recovery **3.1** steps, mean |w| = **323** (baselines: winding **0**).
 

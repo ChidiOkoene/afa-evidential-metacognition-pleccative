@@ -4,7 +4,7 @@ Your metacognitive layer still does −4 + 8 = +4 on a line—and after a silent
 
 We open-sourced a neurosymbolic twin that unbundles scalar zero into Subjective Logic (b, d, u) + K, gates regime change with **calibrated CUSUM** (δ = 2p(1 − p) + 0.10; **FA = 0.00 / 300** at H = 3.5), and explores with Walsh–Hadamard probes over 𝔽₂ⁿ (*Afa*-inspired)—reserving Coupled ℝ≥₀ ⋊ C₃ for regimes that need holonomy.
 
-**Verified v4:** CUSUM-gated μ₃ hits **91.81%** on cyclic C₃ (ε-Greedy **82.51%**) while cutting triggers **32.6 → 5.3**; Coupled recovery **3.1** steps with nonzero winding; n = 8 long per-bit **64.32%** / exact **8.69%**. Honest nulls: flat n = 4 still wins exact-match; n = 8 exact remains SNR-limited.
+**Verified v4:** CUSUM-gated μ₃ hits **91.81%** on cyclic C₃ (ε-Greedy **82.51%**) while cutting triggers **32.7 → 5.3**; Coupled recovery **3.1** steps with nonzero winding; n = 8 long per-bit **64.32%** / exact **8.69%**. Honest nulls: flat n = 4 still wins exact-match; n = 8 exact remains SNR-limited.
 
 Break our algebra or improve the drift:  
 https://github.com/ChidiOkoene/afa-evidential-metacognition-pleccative
@@ -42,7 +42,7 @@ On alarm: ω-rotate μ₃ or re-probe—gated so plateaus don’t thrash.
 ## 4/5
 
 **v4 punchlines (reproducible):**  
-• CUSUM-gated μ₃: **91.81%** vs ε-Greedy **82.51%**; triggers **32.6 → 5.3**  
+• CUSUM-gated μ₃: **91.81%** vs ε-Greedy **82.51%**; triggers **32.7 → 5.3**  
 • Coupled hysteretic loop: **69.21%** / recovery **3.1** / nonzero holonomy  
 • n = 8 long: per-bit **64.32%**, exact **8.69%** (~3× flat)
 

@@ -42,7 +42,11 @@ Once you add a third branch, `0` becomes a **scattering junction** (circulator /
 
 ![Landau potential landscape](../figures/camp/fig_physics_potential_landscape.png)
 
-Those three basins are the physical dual of μ₃ polarity. The operational twin is the conflict gate below: set δ above the stationary disagreement rate and false alarms collapse.
+Those three basins are the physical dual of μ₃ polarity. Pair them with the ZeroHub scattering picture: once a third branch exists, `0` routes rather than annihilates.
+
+![ZeroHub as a scattering junction](../figures/camp/fig_physics_zerohub_scattering.png)
+
+The operational twin is the conflict gate below: set δ above the stationary disagreement rate and false alarms collapse.
 
 ![CUSUM phase boundary δ_c = 2p(1 − p)](../figures/camp/fig_physics_scaling_phase_boundary.png)
 
@@ -164,15 +168,15 @@ Exact-match SNR ceiling: under independence, p_exact ≈ p_bit⁸ gives 0.643⁸
 | 1D UCB1 | 72.55 | 29.2 | 90.2 | 0.0 |
 | Discounted TS | 75.40 | 20.8 | 66.5 | 0.0 |
 | Evidential (b, d, u) + C₃ Afa | 82.71 | 16.3 | 51.8 | 30.1 |
-| μ₃ + Indicative-Zero (EMA) | 76.35 | 4.3 | 18.4 | 32.6 |
+| μ₃ + Indicative-Zero (EMA) | 76.35 | 4.3 | 18.4 | 32.7 |
 | **μ₃ + ZeroHub + CUSUM gate** | **91.81** | **6.5** | 34.1 | **5.3** |
 
-Gating closes the accuracy gap while cutting triggers **32.6 → 5.3**.
+Gating closes the accuracy gap while cutting triggers **32.7 → 5.3**.
 
 ### Hysteretic holonomy (60 seeds)
 
-| Agent | Opt Acc % | Recovery | mean abs(w) |
-|-------|----------:|---------:|------------:|
+| Agent | Opt Acc % | Recovery | mean &#124;w&#124; |
+|-------|----------:|---------:|--------------------:|
 | 1D ε-Greedy | 68.82 | 5.3 | 0.0 |
 | 1D UCB1 | 66.83 | 14.7 | 0.0 |
 | Passive (state, tag) | 67.00 | 6.0 | 0.0 |
