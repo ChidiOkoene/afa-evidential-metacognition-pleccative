@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Pleccative Expression Player</title>
+    <link rel="stylesheet" href="player.css" />
+    <script defer src="arithmetic.js"></script>
+    <script defer src="player.js"></script>
+  </head>
+  <body>
+    <main>
+      <noscript>Enable JavaScript to run the Pleccative Expression Player.</noscript>
+      <div id="pleccative-four">
+        <div class="ex-title"><h2>Pleccative expression player</h2></div>
+        <div id="pf-entry" class="entry">
+          <div>
+            <label class="form-label" for="pf-input">Expression</label>
+            <input
+              id="pf-input"
+              type="text"
+              class="form-control"
+              value="|2 × |3"
+              maxlength="240"
+              spellcheck="false"
+              aria-describedby="pf-syntax pf-error"
+            />
+          </div>
+          <button class="btn btn-primary" id="pf-run" type="button">Run</button>
+        </div>
+        <div class="ex-help text-small text-muted" id="pf-syntax">
+          +, −, × or *, ÷ or / · × and ÷ first · parentheses · |4 for a pleccative term · Up to
+          1,000,000,000 per term
+        </div>
+        <div id="pf-error" class="text-destructive text-small" role="alert" hidden></div>
+        <div class="ex-head">
+          <div class="viz-row" id="pf-samples">
+            <button class="btn" type="button">|2 × |3</button>
+            <button class="btn" type="button">|6 ÷ |2</button>
+            <button class="btn" type="button">−4 + 8</button>
+            <button class="btn" type="button">(5 − 3) × |4 ÷ 2</button>
+            <button class="btn" type="button">1 ÷ (1 + |1)</button>
+          </div>
+          <div class="switch">
+            <select class="form-select" id="pf-mode" aria-label="Rule for the three views">
+              <option value="retain">3D cyclic arithmetic</option>
+              <option value="cancel">Tripod arithmetic</option>
+            </select>
+          </div>
+        </div>
+        <hr />
+        <div class="ex-calc">
+          <span id="pf-current" class="text-small text-muted"></span>
+          <span id="pf-operands" class="ex-read clip"></span>
+          <span id="pf-result" class="pf-diamond ex-read clip"></span>
+        </div>
+        <div class="ex-status" id="pf-problem" hidden role="status"></div>
+        <div class="pf-plots" id="pf-plots">
+          <section class="pf-plot">
+            <h3>Cyclic symmetry</h3>
+            <div class="text-small text-muted">Normalized complex plane</div>
+            <svg id="pf-cyclic" role="img"></svg>
+            <div id="pf-z" class="pf-value"></div>
+            <div id="pf-zn" class="text-small text-muted tabular-nums"></div>
+          </section>
+          <section class="pf-plot pf-middle">
+            <h3>Shared state</h3>
+            <div id="pf-coords" class="text-small text-muted tabular-nums"></div>
+            <svg id="pf-space" role="img"></svg>
+            <div id="pf-s" class="pf-value"></div>
+            <div id="pf-t" class="text-small text-muted tabular-nums"></div>
+          </section>
+          <section class="pf-plot">
+            <h3>Structured neutrality</h3>
+            <div class="text-small text-muted">Evidential simplex</div>
+            <svg id="pf-simplex" role="img"></svg>
+            <div id="pf-bdu" class="pf-value"></div>
+            <div id="pf-diff" class="text-small text-muted tabular-nums"></div>
+          </section>
+        </div>
+
+        <div class="pf-key text-small" id="pf-key">
+          <span class="pf-diamond">◆ Current</span>
+          <span>○ Start</span>
+          <span class="ex-hub">▰ Signed zero</span>
+          <span>⊙ Cyclic zero</span>
+          <span>◇ End</span>
+        </div>
+        <svg id="pf-axis" role="img"></svg>
+        <div class="track">
+          <div class="viz-row">
+            <button type="button" class="btn btn-primary" id="pf-play">Play</button>
+            <button type="button" class="btn btn-ghost" id="pf-restart">Rewind</button>
+          </div>
+          <div class="scrub">
+            <label class="form-label" for="pf-time"
+              ><span class="position text-small"
+                ><span id="pf-stage"></span><span class="tabular-nums" id="pf-percent"></span></span
+            ></label>
+            <input
+              class="form-range"
+              id="pf-time"
+              type="range"
+              min="0"
+              max="1000"
+              step="1"
+              value="0"
+            />
+          </div>
+          <div class="viz-row">
+            <button type="button" class="btn" id="pf-prev">Back</button>
+            <button type="button" class="btn" id="pf-next">Next</button>
+          </div>
+        </div>
+        <div class="ex-head">
+          <div class="text-small ex-num clip" id="pf-itinerary"></div>
+          <label class="form-check" id="pf-holdlabel"
+            ><input class="form-check-input" type="checkbox" id="pf-hold" /><span
+              class="form-check-label"
+              >Pause at the hub</span
+            ></label
+          >
+        </div>
+        <div id="pf-routes" class="ex-routes">
+          <div class="viz-row">
+            <span class="text-small">After zero</span>
+            <button type="button" id="pf-auto" class="btn">As written</button>
+            <button type="button" id="pf-r0" class="btn">+ Positive</button>
+            <button type="button" id="pf-r2" class="btn">| Pleccative</button>
+            <button type="button" id="pf-r1" class="btn">− Negative</button>
+          </div>
+        </div>
+        <div class="sr-only" aria-live="polite" id="pf-announcement"></div>
+        <hr />
+        <div class="ex-head">
+          <h3 id="pf-tabletitle">Steps as written</h3>
+          <span class="text-small text-muted" id="pf-note"></span>
+        </div>
+        <div class="ex-rows" role="table" aria-label="Expression results before optional rerouting">
+          <div role="row" class="ex-row ex-headrow text-small">
+            <div role="columnheader">Step</div>
+            <div role="columnheader">3D state (p, n, ℓ)</div>
+            <div role="columnheader">Cyclic value</div>
+            <div role="columnheader">Tripod</div>
+          </div>
+          <div role="rowgroup" id="pf-rows"></div>
+        </div>
+        <div class="ex-help text-small text-muted" id="pf-difference"></div>
+      </div>
+    </main>
+  </body>
+</html>

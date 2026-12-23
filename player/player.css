@@ -1,0 +1,336 @@
+/* Standalone page and controls */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fff, #17191d);
+  --foreground: light-dark(#182333, #eef2f8);
+  --muted-foreground: light-dark(#526174, #b5bfcf);
+  --border: light-dark(#d5dce4, #444d5c);
+  --viz-series-1: light-dark(#175ff0, #7daaff);
+  --viz-series-2: light-dark(#d57900, #f6ae45);
+  --viz-series-5: light-dark(#8540d6, #be98ff);
+  --viz-series-6: light-dark(#008a78, #41cbb5);
+  --red: light-dark(#d81f38, #ff777d);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 32px);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1.35rem;
+}
+h3 {
+  font-size: 1rem;
+}
+hr {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+.viz-row,
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.form-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.btn,
+.form-control,
+.form-select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  padding: 6px 10px;
+  max-width: 100%;
+}
+.form-control,
+.form-range {
+  width: 100%;
+  margin: 0;
+}
+.btn,
+.form-select,
+.form-check-input,
+.form-range {
+  cursor: pointer;
+}
+.btn {
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn:hover,
+.btn[aria-pressed="true"] {
+  border-color: var(--viz-series-1);
+  background: color-mix(in srgb, var(--viz-series-1) 12%, var(--background));
+}
+.btn-primary,
+.btn-primary:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.text-small,
+.form-check-label {
+  font-size: 13px;
+}
+.text-muted {
+  color: var(--muted-foreground);
+}
+.text-destructive {
+  color: var(--red);
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Player layout */
+
+#pleccative-four {
+  --pos: color-mix(in srgb, var(--viz-series-1) 76%, var(--foreground));
+  --neg: color-mix(in srgb, var(--red) 80%, var(--viz-series-2));
+  --ple: color-mix(in srgb, var(--viz-series-6) 72%, var(--foreground));
+  --hub: color-mix(in srgb, var(--viz-series-2) 74%, var(--foreground));
+  --live: color-mix(in srgb, var(--viz-series-5) 81%, var(--foreground));
+  --guide: color-mix(in srgb, var(--foreground) 15%, transparent);
+  container-type: inline-size;
+}
+#pleccative-four .pf-value {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#pleccative-four .pf-plots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+  text-align: center;
+  margin: 10px 0 16px;
+}
+#pleccative-four .pf-plot {
+  min-width: 0;
+}
+#pleccative-four .pf-plot svg {
+  display: block;
+  width: 100%;
+  margin: 4px auto;
+  font-size: 12px;
+  overflow: visible;
+}
+#pleccative-four .pf-plot h3 {
+  font-weight: 500;
+}
+#pleccative-four .pf-plot .pf-value {
+  min-height: 1.55em;
+}
+#pleccative-four .pf-key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+#pleccative-four .pf-diamond {
+  color: var(--live);
+}
+#pleccative-four [hidden],
+#pleccative-four #pf-axis[hidden] {
+  display: none;
+}
+@container (max-width:680px) {
+  #pleccative-four .pf-plots {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 4px;
+  }
+  #pleccative-four .pf-middle {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+@container (max-width:520px) {
+}
+@container (max-width:450px) {
+  #pleccative-four .pf-plot:not(.pf-middle) h3 {
+    font-size: 13px;
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #pleccative-four .pf-plot:not(.pf-middle) .pf-value {
+    font-size: 12px;
+  }
+  #pleccative-four .pf-plot:not(.pf-middle) h3 + div {
+    min-height: 3em;
+  }
+}
+
+#pleccative-four .entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+#pleccative-four .switch {
+  width: min(100%, 205px);
+}
+#pleccative-four .ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 10px 0;
+}
+#pleccative-four .ex-title {
+  padding-right: 86px;
+  margin-bottom: 12px;
+}
+#pleccative-four .clip {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#pleccative-four .pf-key {
+  margin: 8px 0;
+}
+#pleccative-four #pf-axis {
+  display: block;
+  width: 100%;
+  margin: 2px 0;
+  font-size: 12px;
+}
+#pleccative-four .pf-plots {
+  margin-bottom: 5px;
+}
+#pleccative-four .pf-value {
+  font-size: 13px;
+}
+#pleccative-four .ex-status {
+  padding: 16px 0;
+  color: var(--foreground);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+#pleccative-four #pf-itinerary {
+  flex: 1 1 270px;
+  overflow-wrap: anywhere;
+}
+#pleccative-four #pf-difference {
+  overflow-wrap: anywhere;
+}
+#pleccative-four .pf-plot .text-small {
+  overflow-wrap: anywhere;
+}
+#pleccative-four .pf-plot {
+  overflow-wrap: anywhere;
+}
+#pleccative-four .track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+#pleccative-four .position {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#pleccative-four .ex-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#pleccative-four .ex-routes {
+  margin: 10px 0;
+}
+#pleccative-four .ex-step {
+  background: color-mix(in srgb, var(--viz-series-5) 10%, transparent);
+}
+#pleccative-four .ex-rows {
+  margin-top: 8px;
+}
+#pleccative-four .ex-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#pleccative-four .ex-headrow {
+  font-weight: 500;
+  line-height: 1.35;
+}
+#pleccative-four .ex-num {
+  font-variant-numeric: tabular-nums;
+}
+#pleccative-four .ex-hub {
+  color: var(--hub);
+  font-weight: 500;
+}
+#pleccative-four .ex-help {
+  margin-top: 6px;
+}
+#pleccative-four .ex-calc {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+#pleccative-four .ex-read {
+  font-weight: 500;
+}
+@container (max-width:600px) {
+  #pleccative-four .track {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+  }
+  #pleccative-four .scrub {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #pleccative-four .ex-row {
+    padding: 7px 2px;
+    gap: 5px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.84fr) minmax(0, 0.77fr);
+    font-size: 12px;
+  }
+  #pleccative-four .ex-title {
+    padding-right: 48px;
+  }
+}
