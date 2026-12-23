@@ -10,11 +10,18 @@ from afa_metacog.evidential import (
 from afa_metacog.cusum import CUSUMGate, EMAConflictGate, calibrated_delta, expected_conflict_rate
 from afa_metacog.pleccative import (
     BranchingResult,
+    CoupledPleccative,
     NaiveYRay,
     PleccativeNumber,
     TriadicPhasor,
     ZeroHub,
 )
+from afa_metacog.explorer import (
+    HierarchicalAfaAgent,
+    WalshHadamardAfaAgent,
+    make_v4_scaling_agent,
+)
+from afa_metacog.routers import Mu3CUSUMGatedRouter
 
 __all__ = [
     "Opinion",
@@ -31,6 +38,11 @@ __all__ = [
     "BranchingResult",
     "TriadicPhasor",
     "NaiveYRay",
+    "CoupledPleccative",
+    "WalshHadamardAfaAgent",
+    "HierarchicalAfaAgent",
+    "make_v4_scaling_agent",
+    "Mu3CUSUMGatedRouter",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

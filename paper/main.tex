@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\title{Evidential Metacognition on the Pleccative Zero:\\
+Indicative Routing, Igbo \emph{Afa}, and a Neurosymbolic Digital Twin\\
+for Non-Stationary \( \mathbb{F}_2^n \) Exploration}
+
+\author{Chidiebere Okoene\\
+\small \texttt{https://github.com/ChidiOkoene/afa-evidential-metacognition-pleccative}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neurosymbolic agents that compress belief to a scalar ``probability on a line'' inherit a structural failure at zero: opposition (\(+\) vs.\ \(-\)), neutrality (\(|\)), and epistemic ignorance collapse to a single annihilator. In non-stationary bandit settings---silent regime flips, cyclic \(C_3\) rewards, and bit-factorized Hamming structure---this collapse yields perseveration, delayed recovery, and false confidence after conflict. We formalize a \emph{pleccative} alternative: three-ray Y-numbers with intentional destination \(\mathit{dest}\), an \emph{Indicative Zero} (\texttt{ZeroHub}) that routes overshoot instead of canceling, Eisenstein \(\mu_3\) phasors in \(\mathbb{Z}[\omega]\), and a semidirect lift \(\mathbb{R}_{\geq 0} \rtimes C_3\) (\texttt{CoupledPleccative}) that retains winding (holonomy). These algebraic layers couple to a three-layer digital twin: upstairs \(\mathbb{F}_2^n\) exploration (Walsh--Hadamard / Igbo \emph{Afa}), a conflict gate with calibrated CUSUM (\(\delta = 2p(1{-}p) + \mathrm{margin}\)) at Dempster--Shafer mass \(K\), and a downstairs 1D readout. Empirically, flat \(n{=}4\) enumeration still beats Walsh--Hadamard on exact-match (50.56\% vs.\ 30.55\%); at \(n{=}8\) exact-match remains SNR-limited (3.94\% vs.\ flat 3.71\%, rising to 8.69\% vs.\ 2.82\% at \(T_{\mathrm{flip}}{=}400\)). Where structure aligns, gains concentrate: CUSUM-gated \(\mu_3{+}\texttt{ZeroHub}\) reaches 91.81\% optimal accuracy on cyclic \(C_3\) (vs.\ \(\varepsilon\)-Greedy 82.51\%) with recovery 6.5 steps; Coupled \(\mathbb{R}_{\geq 0}\rtimes C_3\) leads the hysteretic loop (69.21\% / 3.1 recovery) as the only agent with nonzero winding. All tables reproduce from the public repository.
+\end{abstract}
+
+\section{Introduction}
+
+Non-stationarity is routine in deployed learning systems: policies drift, users react, sensors recalibrate, and symbolic constraints change. Bandit algorithms with forgetting (sliding windows, discounted Thompson sampling) remain strong baselines \citep{lattimore2020bandit,garivier2011swucb}, yet metacognitive layers---explicit conflict detection, structured re-exploration, and geometry-matched belief updates---are still often implemented on a single real-valued sufficient statistic. That design choice is not merely representational; it induces a \textbf{three-way collapse of scalar zero}.
+
+Consider a ternary epistemic state: evidence for (\(+\)), evidence against (\(-\)), and neutrality or conflict (\(|\)). Projecting to one dimension via \( \pi(b,d,u) = b - d \) (or an equivalent log-odds) maps distinct states with \(b \approx d\) and \(u > 0\) onto the same small scalar near \(0\). When addition is defined as scalar cancellation, crossing zero silently picks a sign---the motivating \emph{pleccative} counterexample \(-4 + 8 = +4\) on the line versus a branched Y-tripod with open intention \(\mathit{dest}{=}\texttt{?}\). The failure mode propagates upward: a conflict spike that \emph{looks} like noise on the line may be a regime flip; conversely, genuine ambiguity masquerades as confident opposition.
+
+This paper connects four strands:
+\begin{enumerate}
+  \item \textbf{Algebraic foundations} --- snap-Y non-associativity, exact \(\mu_3\) arithmetic in \(\mathbb{Z}[\omega]\), Subjective Logic \((b,d,u)\) on the 120° simplex \citep{josang2016subjective,dempster1967upper,shafer1976mathematical}, Indicative Zero routing, and \(\mathbb{R}_{\geq 0} \rtimes C_3\) holonomy.
+  \item \textbf{Architecture} --- a neurosymbolic digital twin with calibrated CUSUM on Dempster conflict \(K\) \citep{page1954cusum,moustakides1986optimal}, \(\mathbb{F}_2^n\) Igbo \emph{Afa} / Walsh--Hadamard exploration, and 1D action.
+  \item \textbf{Epistemological context} --- Igbo \emph{Afa}/Ezumezu complementarity, Jain sy{\=a}dv{\=a}da, Peircean triads, and reversal-learning stability--flexibility \citep{peirce1903categories,asouzu2013izu,ganeri2001jain,bogacz2013reversal}.
+  \item \textbf{Empirical evaluation} --- staged benchmarks v1--v4 with explicit null results where the method does not win.
+\end{enumerate}
+
+Historical precedent matters: Hamilton's quaternions and Grassmann's exterior algebra both refused to identify geometric opposition with numeric zero \citep{hamilton1844quaternions,grassmann1844ausdehnungslehre}. We argue the same refusal is operational---not only philosophical---for metacognitive controllers in non-stationary neurosymbolic agents.
+
+\section{Algebraic Foundations and Expressiveness Litmus Test}
+
+\subsection{One-dimensional snap-Y and non-associativity}
+
+A naive three-ray model embeds arms \(+\), \(-\), \(|\) as unit vectors at \(0^\circ, 120^\circ, 240^\circ\), adds vectorially, then \emph{snaps} to the nearest ray. Multiplication often projects back to a signed scalar, annihilating \(|\). Addition is commutative on a fixed snap rule but \textbf{not associative}. The executable counterexample in our test suite is
+\[
+  (-3 + 5) + |4 \;\neq\; -3 + (5 + |4),
+\]
+under vector-add-then-snap. Associativity failure is not a parsing quirk; it signals that a single post-hoc quantization cannot serve as a ring operation for controlled routing.
+
+\subsection{Bifurcation: \(\mu_3\) Eisenstein \(\mathbb{Z}[\omega]\) vs.\ \((b,d,u)\) simplex}
+
+Two coherent lifts repair different fractures.
+
+\paragraph{Eisenstein / \(\mu_3\) phasors.}
+Let \(\omega = e^{i 2\pi/3}\) with \(1 + \omega + \omega^2 = 0\). A \texttt{TriadicPhasor} stores \((a,b,c)\) with value \(a + b\omega + c\omega^2\). Addition and multiplication are closed, associative, and commutative; \texttt{rotate\_c3} implements multiplication by \(\omega\) (a \(C_3\) phase step). Neutral structure is encoded in coefficients, not by collapsing \(|\) to \(0\).
+
+\paragraph{Subjective Logic simplex.}
+Opinions \((b,d,u)\) with \(b+d+u=1\) sit on a 120° triangle: belief, disbelief, and uncertainty are \emph{orthogonal} axes in barycentric coordinates \citep{josang2016subjective}. Dempster combination yields conflict mass
+\[
+  K = b_{\mathrm{old}}\, d_{\mathrm{new}} + d_{\mathrm{old}}\, b_{\mathrm{new}} \in [0,1],
+\]
+the natural upstairs trigger for change detection \citep{dempster1967upper,shafer1976mathematical}. The simplex is not a ring; its role is evidential pooling, not sequential overshoot routing.
+
+Figure~\ref{fig:geometry} contrasts scalar collapse, the Y-tripod, and the bifurcation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_geometry_lift.pdf}
+  \caption{Geometric lift: scalar 0 collapses opposition and neutrality; the Y-tripod exposes three rays; \(\mu_3\) and \((b,d,u)\) provide ring vs.\ simplex structures.}
+  \label{fig:geometry}
+\end{figure}
+
+\subsection{Indicative Zero (\texttt{ZeroHub}) and intentional \(\mathit{dest}\)}
+
+A \texttt{PleccativeNumber} carries \((\mathit{arm}, \mathit{mag}, \mathit{dest})\) with \(\mathit{dest} \in \{+, -, |, ?\}\). When addition crosses the Indicative Zero, bound destinations route overshoot onto the chosen ray; exploratory \(\mathit{dest}=\texttt{?}\) yields a \texttt{BranchingResult} (superposition or a policy such as cyclic \(C_3\)), never a silent scalar. Bound \(-4 + 8\) with \(\mathit{dest}{=}+\) routes to \(+4\); exploratory crossing preserves multiple candidate landings. Traces via \texttt{ZeroHub.traces} make the metacognitive step auditable---a requirement for neurosymbolic accountability.
+
+\subsection{\texttt{CoupledPleccative}: \(\mathbb{R}_{\geq 0} \rtimes C_3\) holonomy}
+
+For expressiveness beyond memoryless \(\mu_3\) rotation, we equip magnitude on \(\mathbb{R}_{\geq 0}\) with a phase in \(C_3\) and a \emph{winding} integer updated when Indicative addition winds around the hub. Multiplication in the semidirect product rotates phase while scaling magnitude; holonomy distinguishes paths that return to the same ray with different windings---an algebraic analogue of hysteresis. The v4 litmus environment (\texttt{HystereticLoopEnv}) compares a coupled controller against memoryless \(\varepsilon\)-Greedy / UCB1 and a passive \((state, tag)\) baseline (Table~\ref{tab:v4hyst}).
+
+\section{Architecture}
+
+\subsection{Three-layer digital twin}
+
+The closed loop (Figure~\ref{fig:arch}) implements:
+\begin{description}
+  \item[Downstairs (1D readout)] Subjective Logic opinion projected to expected value \(E = b + a u\) with base rate \(a=\tfrac{1}{2}\); actions index arms in a bandit or bit patterns in \(\mathbb{F}_2^n\).
+  \item[Mezzanine (conflict gate at 0)] Dempster \(K\) feeds a calibrated CUSUM \citep{page1954cusum}:
+  \[
+    S_t = \max\bigl(0,\; S_{t-1} + K_t - \delta\bigr),\qquad
+    \delta = 2p(1-p) + \mathrm{margin}.
+  \]
+  Under stationary Bernoulli noise with rate \(p\), expected conflict sits below \(\delta\) so \(S_t\) drifts down; sustained post-flip conflict drives detection. On fire: \(\omega\)-rotate \(\mu_3\) belief, hard-reset RLS covariance, or launch structured \(\mathbb{F}_2^n\) re-exploration.
+  \item[Upstairs (\(\mathbb{F}_2^n\) explorer)] Igbo \emph{Afa}-inspired XOR algebra on \(\mathbb{F}_2^n\): at \(n{=}4\), a full descending-Hamming-weight sweep; at larger \(n\), Walsh--Hadamard half-space probes \citep{walsh1923Hadamard,hadamard1893resolution} and hierarchical \(\mathbb{F}_2^4 \times \mathbb{F}_2^4\) products when \(n{=}8\).
+\end{description}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_architecture_loop.pdf}
+  \caption{Neurosymbolic metacognitive loop: observations \(\rightarrow\) Dempster \(K\) \(\rightarrow\) CUSUM / \texttt{ZeroHub} \(\rightarrow\) \(\omega\)-rotate or \(O(n)\) re-explore \(\rightarrow\) 1D act.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Walsh--Hadamard and Igbo \emph{Afa} on \(\mathbb{F}_2^n\)}
+
+Linear match-fraction rewards make each bit a feature: mis-crediting all bits on a positive reward was the v3 scaling bug (bulk reinforcement). Residual RLS updates only unexplained components; XOR / half-space probes respect \(\mathbb{F}_2^n\) group structure. Walsh--Hadamard bases supply orthogonal half-space queries where single-bit signal \(\Delta p = (1-2p)/n\) is small. We do not claim anthropological completeness; \emph{Afa} here names the cyclic, reversible exploration schedule on finite binary parity space---aligned with historical Igbo divination's combinatorial semantics as discussed in Section~\ref{sec:cognitive}.
+
+\subsection{Change detection calibration}
+
+Figure~\ref{fig:cusum} summarizes the v3 phase diagram; v4 reuses \(\delta = 2p(1-p)+\mathrm{margin}\) (default operating point \(p{=}0.15\), \(H{=}2.2\)) for gating \(\mu_3\) rotation to prevent plateau over-triggering in stationary phases.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig3_cusum_phase.pdf}
+  \caption{CUSUM false-alarm / detection-delay tradeoff under calibrated drift \(\delta\) (v3 CSVs; see repository \texttt{results/v3\_cusum\_phase.csv}).}
+  \label{fig:cusum}
+\end{figure}
+
+\section{Epistemological and Cognitive Connections}
+\label{sec:cognitive}
+
+\paragraph{Igbo \emph{Afa} and Ezumezu.}
+\emph{Afa} divination employs structured casting over finite symbol alphabets; Ezumezu philosophy, associated with Igbo complementary reflection \citep{asouzu2013izu}, stresses that opposed categories co-constitute meaning rather than collapsing to a null state. The explorer's reversible XOR walks and \(C_3\) cycles are engineering analogues, not ethnographic claims.
+
+\paragraph{Jain sy{\=a}dv{\=a}da.}
+Seven-fold conditional predication (``in some sense\ldots'') cautions against absolute assertions from partial evidence \citep{ganeri2001jain}. Open \(\mathit{dest}=\texttt{?}\) at the Indicative Zero operationalizes ``not yet committed'' without forcing a Boolean verdict.
+
+\paragraph{Peirce's triadic categories.}
+Firstness, secondness, and thirdness map loosely to \(|\), opposing poles, and mediated routing/interpretation \citep{peirce1903categories}. Conflict mass \(K\) is secondness (dyadic clash); CUSUM persistence is thirdness (law-governed habit).
+
+\paragraph{Reversal-learning stability--flexibility.}
+Biological reversal tasks exhibit speed--accuracy--perseveration tradeoffs \citep{bogacz2013reversal}. Scalar collapse encourages perseveration (Table~\ref{tab:v1}); \(\mu_3\) rotation and holonomy-targeted controllers trade raw accuracy for lower perseveration when the generative symmetry matches (Table~\ref{tab:v4c3}).
+
+\section{Empirical Evaluation}
+
+All numbers below are from \texttt{python -m benchmarks.run\_all} as committed under \texttt{results/} and \texttt{figures/}.
+
+\subsection{Benchmark v1: flat 16-rule bandit}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Opt Acc \% & Post-Flip Rec & Persev Err & Ambig Picks \\
+\midrule
+1D $\varepsilon$-Greedy & 60.34 & 42.4 & 30.0 & 98.1 \\
+1D UCB1 & 50.76 & 60.3 & 84.4 & 100.5 \\
+Discounted TS (Bayesian) & 41.68 & 71.7 & 55.9 & 82.5 \\
+Evidential+K (Uniform Ablation) & 68.87 & 26.9 & 20.4 & 56.2 \\
+Evidential+K + Afa $\mathbb{F}_2^4$ XOR & 68.62 & 25.2 & 19.4 & 56.4 \\
+\bottomrule
+\end{tabular}
+\caption{v1 flat 16-rule bandit (80 seeds, 600 steps, flip every 120).}
+\label{tab:v1}
+\end{table}
+
+\subsection{Benchmark v2: structured Hamming rewards}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Opt Acc \% & Post-Flip Rec & Persev Err & Ambig Picks \\
+\midrule
+\multicolumn{5}{l}{\emph{Structured / opposition flips}}\\
+1D $\varepsilon$-Greedy & 36.94 & 71.4 & 18.2 & 56.0 \\
+Sliding-Window UCB (W=50) & 22.22 & 70.6 & 11.4 & 73.5 \\
+Tuned Discounted TS ($\gamma$=0.98) & 22.44 & 104.0 & 21.7 & 70.0 \\
+Evidential+K + Rand Perm & 46.80 & 51.0 & 14.9 & 50.2 \\
+Evidential+K + Afa $\mathbb{F}_2^4$ XOR & 47.42 & 51.5 & 15.5 & 50.6 \\
+\midrule
+\multicolumn{5}{l}{\emph{Uniform flips}}\\
+1D $\varepsilon$-Greedy & 38.73 & 68.3 & 29.6 & 51.2 \\
+Sliding-Window UCB (W=50) & 22.76 & 72.8 & 14.7 & 70.6 \\
+Tuned Discounted TS ($\gamma$=0.98) & 23.81 & 99.3 & 25.7 & 67.8 \\
+Evidential+K + Rand Perm & 49.89 & 46.5 & 22.7 & 46.5 \\
+Evidential+K + Afa $\mathbb{F}_2^4$ XOR & 48.48 & 49.5 & 22.8 & 47.5 \\
+\bottomrule
+\end{tabular}
+\caption{v2 structured Hamming rewards (80 seeds). Stationary EMA false alarms: 5.92 / 300 steps; stationary opt acc 65.29\%.}
+\label{tab:v2}
+\end{table}
+
+\subsection{Benchmark v3: scaling and CUSUM phase}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & States & Flat Acc \% & Bit Acc \% & Flat Rec & Bit Rec & DTS \% & SW-UCB \% \\
+\midrule
+4 & 16 & 58.69 & 25.83 & 50.5 & 93.1 & 12.40 & 18.93 \\
+6 & 64 & 11.86 & 12.68 & 130.1 & 107.5 & 2.13 & 1.51 \\
+8 & 256 & 2.47 & 5.81 & 196.0 & 164.3 & 0.36 & 0.40 \\
+\bottomrule
+\end{tabular}
+\caption{v3 bit-factorized residual RLS vs.\ flat / DTS / SW-UCB (40 seeds).}
+\label{tab:v3}
+\end{table}
+
+Honest null (pre-v4): at \(n{=}4\), flat \(O(2^n)\) enumeration retains the best raw accuracy; bit-factorized agents improve recovery scaling but do not dominate on tiny state spaces. CUSUM with \(\delta=2p(1-p)+0.10\) at \(p{=}0.15\), \(H{=}1.5\) yields 0.77 false alarms / 300 steps; near-zero FA appears for \(H\geq 2.8\).
+
+\subsection{Benchmark v4: Walsh--Hadamard scaling, CUSUM-gated \(\mu_3\), hysteresis}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$n$ & States & V4 Bit \% & V4 Exact \% & V4 Rec & Flat Exact \% & Bit-V3 Exact \% & DTS \% & SW-UCB \% \\
+\midrule
+\multicolumn{9}{l}{\emph{Standard horizon} $\max(150,25n)$}\\
+4 & 16 & 69.14 & 30.55 & 81.2 & 50.56 & 23.70 & 12.79 & 17.77 \\
+6 & 64 & 64.24 & 10.95 & 106.3 & 12.83 & 12.72 & 1.70 & 1.53 \\
+8 & 256 & 62.63 & 3.94 & 167.4 & 3.71 & 5.24 & 0.43 & 0.42 \\
+\midrule
+\multicolumn{9}{l}{\emph{Long horizon} $T_{\mathrm{flip}}=400$}\\
+4 & 16 & 83.39 & 61.53 & 83.7 & 69.94 & 60.15 & 13.24 & 19.75 \\
+6 & 64 & 71.78 & 27.13 & 203.9 & 21.27 & 28.54 & 1.98 & 1.57 \\
+8 & 256 & 64.32 & 8.69 & 308.1 & 2.82 & 7.63 & 0.41 & 0.43 \\
+\bottomrule
+\end{tabular}
+\caption{v4 Walsh--Hadamard scaling (40 seeds). Hierarchical $\mathbb{F}_2^4\times\mathbb{F}_2^4$ at $n{=}8$: 2.32\% / 4.44\% exact (std / long).}
+\label{tab:v4scale}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig4_v4_scaling.pdf}
+  \caption{v4 scaling: per-bit Hamming accuracy, exact-match accuracy, and post-flip recovery.}
+  \label{fig:scaling}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Agent & Opt Acc \% & Recovery & Persev & Triggers \\
+\midrule
+1D $\varepsilon$-Greedy & 82.51 & 10.7 & 30.6 & 0.0 \\
+1D UCB1 & 72.55 & 29.2 & 90.2 & 0.0 \\
+Discounted TS & 75.40 & 20.8 & 66.5 & 0.0 \\
+Evidential $(b,d,u)$ + $C_3$ Afa & 82.71 & 16.3 & 51.8 & 30.1 \\
+$\mu_3$ + Indicative-Zero (EMA) & 76.35 & 4.3 & 18.4 & 32.6 \\
+$\mu_3$ + ZeroHub + CUSUM gate & \textbf{91.81} & 6.5 & 34.1 & 5.3 \\
+\bottomrule
+\end{tabular}
+\caption{v4 CUSUM-gated $\mu_3$ on the cyclic $C_3$ regime (80 seeds).}
+\label{tab:v4c3}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Agent & Opt Acc \% & Recovery & mean $|w|$ \\
+\midrule
+1D $\varepsilon$-Greedy & 68.82 & 5.3 & 0.0 \\
+1D UCB1 & 66.83 & 14.7 & 0.0 \\
+Passive (state, tag) & 67.00 & 6.0 & 0.0 \\
+Coupled $\mathbb{R}_{\geq 0}\rtimes C_3$ & \textbf{69.21} & \textbf{3.1} & \textbf{323.0} \\
+\bottomrule
+\end{tabular}
+\caption{v4 hysteretic loop expressiveness litmus (60 seeds).}
+\label{tab:v4hyst}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig5_c3_and_hysteresis.pdf}
+  \caption{Left: CUSUM-gated \(\mu_3\) closes the \(C_3\) accuracy-vs-recovery gap; right: Coupled \(\mathbb{R}_{\geq 0}\rtimes C_3\) on the hysteretic loop.}
+  \label{fig:c3hyst}
+\end{figure}
+
+\paragraph{Documented null results.}
+\begin{itemize}
+  \item \textbf{Flat \(n{=}4\):} exhaustive flat search remains strongest on exact-match when \(2^n\) is tiny (50.56\% vs.\ V4 30.55\%; V4 still retains 69.14\% per-bit Hamming accuracy).
+  \item \textbf{\(n{=}8\) SNR:} with \(p\) fixed, \(\Delta p=(1-2p)/n\) shrinks; Walsh--Hadamard exact-match is 3.94\% (standard) / 8.69\% (long) vs.\ flat 3.71\% / 2.82\%---\(O(n)\) helps, especially at long horizon, but exact-match remains SNR-limited.
+  \item \textbf{Uniform ablations (v2):} evidential agents improve ambiguity handling but do not automatically beat every tuned discounted-TS cell on all metrics.
+\end{itemize}
+
+\section{Limitations and Future Work}
+
+\begin{itemize}
+  \item \textbf{Scope of claims.} Results are bandit-scale simulations with linear match-fraction twins, not end-to-end LLM neurosymbolic stacks.
+  \item \textbf{Simplex vs.\ pleccative duplication.} Running \((b,d,u)\) and \(\mu_3\) concurrently is pedagogical; production systems should pick one geometry per layer with explicit morphisms.
+  \item \textbf{Cultural embedding.} Igbo \emph{Afa} references are structural inspiration; community review is needed before anthropological claims.
+  \item \textbf{Algebra completeness.} Division and full ring homomorphism from \texttt{PleccativeNumber} to \(\mu_3\) remain partial; categorical semantics for \texttt{BranchingResult} are open.
+  \item \textbf{Detection vs.\ adaptation.} CUSUM tuning trades false alarms for delay; non-Bernoulli conflict processes may need different drifts.
+  \item \textbf{Future directions.} Couple holonomy monitors to physical hysteresis models; learn \(\mathit{dest}\) policies from data; export \texttt{ZeroHub} traces to auditable neurosymbolic logs.
+\end{itemize}
+
+\section*{Acknowledgments}
+
+The author thanks open-source maintainers of NumPy, Matplotlib, and pytest. Algorithmic ideas stand on Hamilton, Grassmann, Dempster--Shafer, J{\o}sang, and Page's CUSUM.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

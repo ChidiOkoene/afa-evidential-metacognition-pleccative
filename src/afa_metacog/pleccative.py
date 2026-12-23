@@ -689,3 +689,239 @@ def simplex_from_masses(b: float, d: float, u: float) -> Tuple[float, float, flo
     if total <= 0:
         return (0.0, 0.0, 1.0)
     return (b / total, d / total, u / total)
+
+
+# ---------------------------------------------------------------------------
+# Coupled semidirect product ℝ_{≥0} ⋊ C₃ (Hamilton expressiveness litmus)
+# ---------------------------------------------------------------------------
+
+
+PHASE_ORDER: Tuple[Arm, ...] = ("+", "|", "-")
+PHASE_INDEX = {"+": 0, "|": 1, "-": 2}
+
+
+def phase_add(a: Arm, b: Arm) -> Arm:
+    """C₃ addition on Y-arms: ``+`` is identity, ``|`` = +1, ``-`` = +2 (mod 3)."""
+    return PHASE_ORDER[(PHASE_INDEX[a] + PHASE_INDEX[b]) % 3]
+
+
+def phase_neg(a: Arm) -> Arm:
+    return PHASE_ORDER[(-PHASE_INDEX[a]) % 3]
+
+
+@dataclass(frozen=True)
+class CoupledPleccative:
+    """Coupled semidirect-product pleccative operator ``ℝ_{≥0} ⋊ C₃``.
+
+    Unlike a passive ``(mag, phase)`` register pair — where magnitude and
+    directional intention update independently — composition here **couples**
+    them: the phase rotates the incoming magnitude channel, and the magnitude
+    modulates how much phase is written back. Crossing Indicative Zero
+    accumulates a **holonomy / winding** invariant (net C₃ charge of
+    zero-crossing events), which memoryless scalar controllers cannot express.
+
+    Algebraically this is the semidirect product of the multiplicative monoid
+    ``ℝ_{≥0}`` with the cyclic group ``C₃``, written multiplicatively as::
+
+        (r, g) · (s, h) = (r · α_g(s), g · h)
+
+    with ``α_g`` the phase action on magnitudes (here: identity on the scalar,
+    but the *addition* law below couples phase into the hub routing — the
+    non-commutative steering that Hamilton's expressiveness criterion asks for).
+    """
+
+    mag: float
+    phase: Arm = "+"
+    dest: Dest = "?"
+    winding: int = 0  # holonomy accumulator (mod 3 meaningful; kept as ℤ)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "phase", _validate_arm(self.phase))
+        object.__setattr__(self, "dest", _validate_dest(self.dest))
+        mag = float(self.mag)
+        if mag < 0:
+            raise ValueError(f"mag must be >= 0, got {mag}")
+        object.__setattr__(self, "mag", mag)
+        object.__setattr__(self, "winding", int(self.winding))
+
+    @staticmethod
+    def zero(dest: Dest = "?", winding: int = 0) -> "CoupledPleccative":
+        return CoupledPleccative(0.0, "+", dest=dest, winding=winding)
+
+    @staticmethod
+    def unit(phase: Arm = "+", dest: Dest = "?") -> "CoupledPleccative":
+        return CoupledPleccative(1.0, phase, dest=dest, winding=0)
+
+    @property
+    def is_zero(self) -> bool:
+        return self.mag == 0.0
+
+    @property
+    def is_exploratory(self) -> bool:
+        return self.dest == "?"
+
+    @property
+    def is_bound(self) -> bool:
+        return self.dest in BOUND_DESTS
+
+    @property
+    def holonomy(self) -> int:
+        """Net winding invariant across zero-crossings, reduced mod 3."""
+        return int(self.winding) % 3
+
+    def to_pleccative(self) -> PleccativeNumber:
+        return PleccativeNumber(self.phase, self.mag, dest=self.dest)
+
+    def to_phasor(self) -> TriadicPhasor:
+        return TriadicPhasor.from_arm(self.phase, self.mag)
+
+    def with_dest(self, dest: Dest) -> "CoupledPleccative":
+        return CoupledPleccative(self.mag, self.phase, dest=dest, winding=self.winding)
+
+    def rotate(self) -> "CoupledPleccative":
+        """Left-multiply by ``ω``: advance phase by one C₃ step; mag unchanged."""
+        return CoupledPleccative(
+            self.mag, next_arm_c3(self.phase), dest=self.dest, winding=self.winding
+        )
+
+    def __mul__(self, other: object) -> "CoupledPleccative":
+        """Semidirect product multiplication ``(r,g)·(s,h) = (r·s, g·h)``.
+
+        Magnitude multiplies; phases compose in ``C₃``. Dest combines; winding
+        adds (functorial on products that do not cross zero).
+        """
+        if isinstance(other, (int, float)):
+            k = float(other)
+            if k == 0.0:
+                return CoupledPleccative.zero(dest=self.dest, winding=self.winding)
+            if k > 0:
+                return CoupledPleccative(
+                    self.mag * k, self.phase, dest=self.dest, winding=self.winding
+                )
+            # Negative scalar: flip by C₃ opposition on +/- and absorb into phase
+            return CoupledPleccative(
+                self.mag * abs(k),
+                opposite_arm(self.phase) if self.phase != "|" else self.phase,
+                dest=self.dest,
+                winding=self.winding,
+            )
+        if not isinstance(other, CoupledPleccative):
+            return NotImplemented
+        dest = ZeroHub._combine_dest(self.dest, other.dest)
+        return CoupledPleccative(
+            self.mag * other.mag,
+            phase_add(self.phase, other.phase),
+            dest=dest,
+            winding=self.winding + other.winding,
+        )
+
+    def __rmul__(self, other: object) -> "CoupledPleccative":
+        if isinstance(other, (int, float)):
+            return self.__mul__(other)
+        return NotImplemented
+
+    def __add__(self, other: object) -> "CoupledPleccative":
+        if not isinstance(other, CoupledPleccative):
+            return NotImplemented
+        return coupled_add(self, other)
+
+    def almost_equal(self, other: "CoupledPleccative", atol: float = 1e-9) -> bool:
+        if self.is_zero and other.is_zero:
+            return self.holonomy == other.holonomy and self.dest == other.dest
+        return (
+            abs(self.mag - other.mag) <= atol
+            and self.phase == other.phase
+            and self.dest == other.dest
+            and self.winding == other.winding
+        )
+
+
+def coupled_add(
+    a: CoupledPleccative,
+    b: CoupledPleccative,
+    hub: Optional[ZeroHub] = None,
+) -> CoupledPleccative:
+    """Coupled addition: magnitude cancels across phases; holonomy updates on zero-cross.
+
+    Coupling rule
+    -------------
+    - Same phase: magnitudes add (commutative on a ray).
+    - Different phases: cancel on the smaller magnitude. The **surviving**
+      phase is not merely the larger operand's phase — it is twisted by the
+      consumed operand's phase via ``phase_add(survivor, consumed)`` when the
+      cancellation crosses zero with bound intention, encoding non-commutative
+      steering. Exploratory ``dest='?'`` still refuses silent scalar collapse
+      by landing on the C₃-next of the survivor (deterministic coupled policy).
+    - Each zero-crossing increments ``winding`` by the C₃ index of the
+      consumed phase (holonomy / Berry-phase analogue).
+    """
+    hub = hub or _DEFAULT_HUB
+    dest = ZeroHub._combine_dest(a.dest, b.dest)
+    wind0 = a.winding + b.winding
+
+    if a.is_zero:
+        return CoupledPleccative(b.mag, b.phase, dest=dest, winding=wind0)
+    if b.is_zero:
+        return CoupledPleccative(a.mag, a.phase, dest=dest, winding=wind0)
+
+    if a.phase == b.phase:
+        return CoupledPleccative(a.mag + b.mag, a.phase, dest=dest, winding=wind0)
+
+    # Different phases — cancel
+    if a.mag == b.mag:
+        # Exact cancel through the hub: +1 per crossing plus both phase indices
+        wind = wind0 + 1 + PHASE_INDEX[a.phase] + PHASE_INDEX[b.phase]
+        hub.traces.append(
+            RouteTrace(
+                op="coupled-add/exact-cancel",
+                left=a.to_pleccative(),
+                right=b.to_pleccative(),
+                crossed_zero=True,
+                dest_used=dest,
+                overshoot=0.0,
+                result=PleccativeNumber.zero(dest=dest),
+                note=f"coupled exact cancel; winding→{wind}",
+            )
+        )
+        return CoupledPleccative.zero(dest=dest, winding=wind)
+
+    if a.mag > b.mag:
+        survivor, consumed = a, b
+    else:
+        survivor, consumed = b, a
+    overshoot = survivor.mag - consumed.mag
+    # +1 for the crossing event, plus C₃ index of the consumed phase
+    wind = wind0 + 1 + PHASE_INDEX[consumed.phase]
+
+    # Coupled routing: bound dest commits; else twist survivor by consumed phase
+    if survivor.is_bound or (dest in BOUND_DESTS and dest != "?"):
+        route_dest: Dest = survivor.dest if survivor.is_bound else dest
+        if route_dest in BOUND_DESTS:
+            out_phase: Arm = route_dest  # type: ignore[assignment]
+        else:
+            out_phase = phase_add(survivor.phase, consumed.phase)
+    else:
+        # Exploratory coupled policy: C₃-next of survivor (no silent +/- collapse)
+        out_phase = next_arm_c3(survivor.phase)
+
+    result = CoupledPleccative(overshoot, out_phase, dest=dest if dest != "?" else "?", winding=wind)
+    hub.traces.append(
+        RouteTrace(
+            op="coupled-add/cross-zero",
+            left=a.to_pleccative(),
+            right=b.to_pleccative(),
+            crossed_zero=True,
+            dest_used=dest,
+            overshoot=overshoot,
+            result=result.to_pleccative(),
+            note=f"coupled holonomy winding→{wind}; phase→{out_phase}",
+        )
+    )
+    return result
+
+
+def winding_invariant(seq: Sequence[CoupledPleccative]) -> int:
+    """Holonomy of a closed sequence: final winding minus initial, mod 3."""
+    if not seq:
+        return 0
+    return (seq[-1].winding - seq[0].winding) % 3
