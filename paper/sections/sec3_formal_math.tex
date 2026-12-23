@@ -86,11 +86,11 @@ Suppose the environment is stationary with Bernoulli noise rate $p \in (0, \tfra
     \begin{equation}
     S_0 = 0, \qquad S_t = \max\bigl(0,\, S_{t-1} + K_t - \delta\bigr).
     \end{equation}
-    Whenever $\delta > 2p(1 - p)$, the increment $X_t = K_t - \delta$ has strictly negative mean $\mu_0 = 2p(1 - p) - \delta < 0$ and bounded support $X_t \in [-\delta, 1 - \delta]$. By Cram\'er--Lundberg / Siegmund's bound, the stationary Average Run Length to false alarm satisfies
+    Whenever $\delta > 2p(1 - p)$, the increment $X_t = K_t - \delta$ has strictly negative mean $\mu_0 = 2p(1 - p) - \delta < 0$ and bounded support $X_t \in [-\delta, 1 - \delta]$. Let $\tau_H = \inf\{t \ge 1 : S_t \ge H\}$. By Cram\'er--Lundberg / Siegmund's bound on the \emph{non-reflected} random walk $\tilde{S}_t = \sum_{i=1}^t X_i$ hitting $H$ before returning through $0$~\citep{siegmund1985sequential}, the stationary Average Run Length to false alarm satisfies
     \begin{equation}
     \mathrm{ARL}_0(H) = \mathbb{E}_0[\tau_H] \ge \exp(\lambda^* H),
     \end{equation}
-    where $\lambda^* > 0$ is the unique positive root of the moment generating equation $\mathbb{E}_0[e^{\lambda X_t}] = 1$ (specifically, $\lambda^* \ge 2(\delta - 2p(1-p))$ by Hoeffding's lemma).
+    where $\lambda^* > 0$ is the unique positive root of the moment generating equation $\mathbb{E}_0[e^{\lambda X_t}] = 1$ (specifically, $\lambda^* \ge 8(\delta - 2p(1-p))$ by Hoeffding's lemma).
     \item Conversely, after a silent regime flip reversing the rule ($1 - p \mapsto p$), the post-flip expected conflict jumps to $\mathbb{E}_1[K_t] = (1 - p)^2 + p^2 = 1 - 2p(1 - p)$. Provided $\delta < 1 - 2p(1 - p)$ (which holds for any $p < \tfrac{1}{2}$ with $\delta \in (2p(1-p),\, 1 - 2p(1-p))$), the post-flip drift is strictly positive ($\mu_1 = 1 - 2p(1-p) - \delta > 0$), giving expected detection delay
     \begin{equation}
     \mathbb{E}_1[\tau_H] = \mathcal{O}\!\left(\frac{H}{1 - 2p(1 - p) - \delta}\right).
@@ -99,7 +99,14 @@ Suppose the environment is stationary with Bernoulli noise rate $p \in (0, \tfra
 \end{theorem}
 
 \begin{proof}
-Under stationarity with $y_t \sim \mathrm{Bernoulli}(1 - p)$ independent of $(b_{t-1}, d_{t-1}) = (1 - p, p)$, direct expectation gives $\mathbb{E}_0[K_t] = (1-p)\mathbb{P}(y_t=0) + p\mathbb{P}(y_t=1) = 2p(1-p)$. Since $K_t \in [0, 1]$ is bounded with mean $2p(1-p) < \delta$, Hoeffding's lemma gives $\mathbb{E}_0[e^{\lambda(K_t - \delta)}] \le \exp\bigl(\lambda(2p(1-p) - \delta) + \tfrac{\lambda^2}{8}\bigr) \le 1$ for $\lambda \in (0, 8(\delta - 2p(1-p))]$, guaranteeing a unique positive root $\lambda^* > 0$ of $\mathbb{E}_0[e^{\lambda X_t}] = 1$. By Wald's likelihood-ratio identity on the stopped martingale $M_t = \exp(\lambda^* S_t)$, the expected time to hit $H$ grows at least exponentially as $e^{\lambda^* H}$. Under a post-flip distribution $y_t \sim \mathrm{Bernoulli}(p)$, $\mathbb{E}_1[K_t] = (1-p)^2 + p^2 = 1 - 2p(1-p) > \delta$, so $S_t$ is a positively drifting random walk with mean increment $\mu_1 > 0$; by Wald's identity, $\mathbb{E}_1[\tau_H] \le (H + 1)/\mu_1 = \mathcal{O}(H/\mu_1)$.
+Under stationarity with $y_t \sim \mathrm{Bernoulli}(1 - p)$ independent of $(b_{t-1}, d_{t-1}) = (1 - p, p)$, direct expectation gives $\mathbb{E}_0[K_t] = (1-p)\mathbb{P}(y_t=0) + p\mathbb{P}(y_t=1) = 2p(1-p)$. Write $\Delta := \delta - 2p(1-p) > 0$. Since $K_t \in [0, 1]$ is bounded with mean $2p(1-p) < \delta$, Hoeffding's lemma yields
+\[
+\mathbb{E}_0[e^{\lambda(K_t - \delta)}] \le \exp\bigl(-\lambda\Delta + \tfrac{\lambda^2}{8}\bigr) \le 1
+\quad\text{for all }\lambda \in (0,\, 8\Delta],
+\]
+with equality in the envelope at $\lambda = 8\Delta$. Because the Hoeffding upper bound on the true MGF equals $1$ only at $\lambda = 8\Delta$ and is strictly below $1$ on $(0, 8\Delta)$, the unique positive root of $\mathbb{E}_0[e^{\lambda X_t}] = 1$ satisfies $\lambda^* \ge 8\Delta = 8(\delta - 2p(1-p))$.
+
+The Page recursion $S_t = \max(0, S_{t-1} + X_t)$ is a \emph{reflected} walk, so $\exp(\lambda^* S_t)$ is \emph{not} in general a martingale under reflection. Instead we apply Siegmund's non-reflected barrier argument~\citep{siegmund1985sequential}: for the unrestricted walk $\tilde{S}_t = \sum_{i=1}^t X_i$, the probability of hitting $+H$ before returning below $0$ is at most $e^{-\lambda^* H}$, and the reflected CUSUM's false-alarm time is stochastically dominated by the corresponding non-reflected hitting time, giving $\mathrm{ARL}_0(H) \ge \exp(\lambda^* H)$. Under a post-flip distribution $y_t \sim \mathrm{Bernoulli}(p)$, $\mathbb{E}_1[K_t] = (1-p)^2 + p^2 = 1 - 2p(1-p) > \delta$, so $S_t$ is a positively drifting random walk with mean increment $\mu_1 > 0$; by Wald's identity, $\mathbb{E}_1[\tau_H] \le (H + 1)/\mu_1 = \mathcal{O}(H/\mu_1)$.
 \end{proof}
 
 \subsection{Information-Theoretic Scaling over $\mathbb{F}_2^n$ and the SNR Boundary}
@@ -121,7 +128,7 @@ Consider querying rules $x \in \mathbb{F}_2^n$ under Bernoulli observation noise
     T = \mathcal{O}\!\left(\frac{n^2 \log(n/\eta)}{(1 - 2p)^2}\right) \text{ pulls}
     \quad \text{(polynomial in } n \text{ vs.\ } \Omega(2^n) \text{ flat search).}
     \end{equation}
-    \item \textbf{Hierarchical $\mathbb{F}_2^4 \times \mathbb{F}_2^4$ SNR gain:} At $n = 8, p = 0.15$, the per-bit signal is $\Delta p = 0.70 / 8 = 0.0875$, explaining why a short $200$-step horizon starves exact $8$-bit recovery. Factoring $\mathbb{F}_2^8$ into two coupled $4$-bit registers ($\mathbb{F}_2^4 \times \mathbb{F}_2^4$, mirroring \emph{Afa}'s left/right chaplet structure) with register-level feedback doubles per-bit signal to $\Delta p_4 = 0.70 / 4 = 0.175$, reducing the required sample complexity per register by a factor of $4$.
+    \item \textbf{SNR ceiling and register-factoring iff at $n = 8$:} At $n = 8, p = 0.15$, the per-bit signal is $\Delta p = 0.70 / 8 = 0.0875$. Exact $8$-bit match remains sharply SNR-limited: under an independence approximation $p_{\text{exact}} \approx p_{\text{bit}}^8$ one would expect $0.643^8 \approx 2.9\%$, while bit correlation lifts empirical exact-match to $8.69\%$ when per-bit Hamming accuracy is $64.32\%$. Moreover, $\mathbb{F}_2^4 \times \mathbb{F}_2^4$ register factoring (mirroring \emph{Afa}'s dual chaplets) doubles per-bit SNR to $\Delta p_4 = 0.175$ \emph{if and only if} the environment returns separate register-level rewards $(r_L, r_R)$. Under a single global scalar Hamming reward, block-coordinate probing leaves the unqueried register as nuisance variance and full-rank Walsh--Hadamard masks win empirically ($64.32\%$ per-bit / $8.69\%$ exact vs.\ hierarchical $2.32\%$ / $4.44\%$ exact; Section~\ref{sec:empirical}).
 \end{enumerate}
 \end{theorem}
 

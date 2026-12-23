@@ -150,7 +150,7 @@ Three upgrades: Walsh–Hadamard / hierarchical *Afa* for thin SNR; **CUSUM-gate
 | Standard | 8 | 62.63 | 3.94 | 3.71 | Exact-match SNR-limited |
 | Long \(T_{\mathrm{flip}}=400\) | 8 | **64.32** | **8.69** | 2.82 | ~3× exact vs flat; per-bit holds |
 
-Hierarchical \(\mathbb{F}_2^4\times\mathbb{F}_2^4\): exact **2.32%** / **4.44%** (std / long)—useful structure, not a magic ceiling break.
+Exact-match SNR ceiling: under independence, \(p_{\mathrm{exact}} \approx p_{\mathrm{bit}}^8\) gives \(0.643^8 \approx 2.9\%\); bit correlation lifts the empirical exact-match to **8.69%**. Hierarchical \(\mathbb{F}_2^4\times\mathbb{F}_2^4\): exact **2.32%** / **4.44%** (std / long)—register factoring doubles per-bit SNR *iff* the env returns separate \((r_L, r_R)\); under a single scalar reward, full-rank Walsh–Hadamard wins.
 
 ![v4 scaling curves](../figures/fig4_v4_scaling.png)
 
@@ -205,7 +205,7 @@ Figures: `figures/` and `figures/camp/`. Tables: `results/`. Paper: `paper/main.
 - Bandit-scale simulators, not a shipped LLM stack.  
 - Igbo / Jain / Peircean references are **structural**, not anthropological claims.  
 - Flat \(n=4\) still beats Walsh–Hadamard on exact-match (`50.56%` vs `30.55%`).  
-- At \(n=8\), exact-match remains SNR-limited (`3.94%` std / `8.69%` long); \(\Delta p=(1-2p)/n\) is thin.  
+- At \(n=8\), exact-match remains SNR-limited (`3.94%` std / `8.69%` long); \(\Delta p=(1-2p)/n\) is thin, and \(p_{\mathrm{exact}}\approx p_{\mathrm{bit}}^8\) (\(0.643^8\approx 2.9\%\)) is the independence floor that correlation only partially lifts.  
 - Ungated \(\mu_3\) does **not** dominate ε-Greedy until CUSUM gating.  
 - Bare tagged tuples are not a new algebra until coupling is shown.
 
