@@ -19,6 +19,38 @@
     sym,
   } = PleccativeArithmetic;
   const root = document.getElementById("pleccative-four");
+  // Only the shared launch URL tries the primary. The plain URL and local files
+  // always run the standalone player, even during a complete primary outage.
+  if (location.protocol === "https:" && new URLSearchParams(location.search).has("launch")) {
+    const origin = "https://pleccative-four-operations.amusedgala3.chatgpt.site";
+    const status = document.getElementById("opening");
+    const frame = document.createElement("iframe");
+    frame.title = "Pleccative Expression Player";
+    frame.referrerPolicy = "no-referrer";
+    frame.height = "740";
+    frame.style.visibility = "hidden";
+    root.hidden = true;
+    status.hidden = false;
+    let ready = false;
+    function fallback() {
+      if (!ready) location.replace(new URL("./", location.href).href);
+    }
+    const deadline = setTimeout(fallback, 9000);
+    window.addEventListener("message", (event) => {
+      if (event.origin !== origin || event.source !== frame.contentWindow) return;
+      const { type, height } = event.data || {};
+      if (type === "pleccative-unavailable") return fallback();
+      if (type !== "pleccative-ready" || !Number.isInteger(height) || height < 1 || height > 11000) return;
+      clearTimeout(deadline);
+      ready = true;
+      frame.height = String(height);
+      frame.style.visibility = "visible";
+      status.hidden = true;
+    });
+    frame.src = origin + "/";
+    document.getElementById("primary").append(frame);
+    return;
+  }
   const get = (k) => root.querySelector("#pf-" + k),
     put = (k, v) => (get(k).textContent = v);
   const colors = ["var(--pos)", "var(--neg)", "var(--ple)"],
@@ -701,6 +733,14 @@
   get("auto").onclick = () => reroute(-1);
   for (const i of [0, 1, 2]) get("r" + i).onclick = () => reroute(i);
   tree = parse(expression);
+  const example = document.getElementById("try-hub");
+  example.hidden = false;
+  example.onclick = () => {
+    mode = "retain";
+    pauses = true;
+    submit("−4 + 8");
+    root.scrollIntoView({ block: "start" });
+  };
   build();
   render();
   let previousWidth = root.clientWidth;

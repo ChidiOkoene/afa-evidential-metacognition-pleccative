@@ -114,6 +114,43 @@ hr {
   white-space: nowrap;
 }
 /* Player layout */
+.hypothesis {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(18px, 4vw, 44px);
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.hypothesis h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.hypothesis strong {
+  color: var(--viz-series-6);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.hypothesis b { font-weight: 600; }
+.positive, #opening a { color: var(--viz-series-1); }
+.negative { color: var(--red); }
+.pleccative { color: var(--viz-series-6); }
+.example {
+  border-left: 3px solid var(--viz-series-6);
+  padding: 12px 18px;
+  background: color-mix(in srgb, var(--viz-series-6) 6%, var(--background));
+}
+.example p { margin-top: 5px; }
+#try-hub { margin-top: 10px; }
+#primary iframe { width: 100%; display: block; border: 0; }
+#opening { text-align: center; padding: 16px 0; }
+@media (max-width: 720px) {
+  .hypothesis { grid-template-columns: 1fr; }
+}
 
 #pleccative-four {
   --pos: color-mix(in srgb, var(--viz-series-1) 76%, var(--foreground));

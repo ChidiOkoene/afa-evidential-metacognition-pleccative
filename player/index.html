@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src https://pleccative-four-operations.amusedgala3.chatgpt.site; base-uri 'none'"
     />
     <title>Pleccative Expression Player</title>
     <link rel="stylesheet" href="player.css" />
@@ -14,7 +14,33 @@
   </head>
   <body>
     <main>
+      <section class="hypothesis" aria-labelledby="question">
+        <div>
+          <strong>Our hypothesis</strong>
+          <h1 id="question">What can zero tell us?</h1>
+          <p>
+            A signed value of zero can mean nothing is present, or that two opposing
+            quantities balance. We propose keeping three magnitudes —
+            <b class="positive">positive (+)</b>, <b class="negative">negative (−)</b> and
+            <b class="pleccative">pleccative (|)</b>. The third arm gives a quantity
+            a direction of its own without changing the positive-minus-negative reading.
+          </p>
+        </div>
+        <div class="example">
+          <strong>Indicative Zero</strong>
+          <p>
+            Try <b>−4 + 8</b> with <b>Pause at the hub</b> enabled. Halfway through,
+            the state is <b>(4, 4, 0)</b>. Four units remain. At this crossing, you can
+            choose which arm receives them. Where does the point move in each view?
+          </p>
+          <button id="try-hub" class="btn" type="button" hidden>Try −4 + 8</button>
+        </div>
+      </section>
       <noscript>Enable JavaScript to run the Pleccative Expression Player.</noscript>
+      <p id="opening" role="status" hidden>
+        Opening the primary player… <a href="./">Use the backup now</a>
+      </p>
+      <div id="primary"></div>
       <div id="pleccative-four">
         <div class="ex-title"><h2>Pleccative expression player</h2></div>
         <div id="pf-entry" class="entry">
