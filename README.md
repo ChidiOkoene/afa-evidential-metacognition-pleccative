@@ -1,6 +1,10 @@
 # afa-evidential-metacognition-pleccative
 
-[Try the live Pleccative Expression Player](https://pleccative-four-operations.amusedgala3.chatgpt.site/) or [open the GitHub Pages backup](https://chidiokoene.github.io/afa-evidential-metacognition-pleccative/). Enter `−4 + 8`, enable **Pause at the hub**, and choose where the remaining four units go when the signed value reaches zero.
+[Open the Pleccative Expression Player](https://chidiokoene.github.io/afa-evidential-metacognition-pleccative/?launch) · [Direct GitHub Pages backup](https://chidiokoene.github.io/afa-evidential-metacognition-pleccative/) · [Primary site](https://pleccative-four-operations.amusedgala3.chatgpt.site/)
+
+**Our hypothesis** is that a zero reading can hide meaningful differences. In the 3D model, an empty state `(0, 0, 0)` and balanced quantities `(4, 4, 0)` both read as zero. At **Indicative Zero**, the remaining magnitude can follow the positive, negative, or pleccative arm. Try `−4 + 8` with **Pause at the hub** enabled. Route the last four units to the pleccative arm to reach `(4, 4, 4)`.
+
+Share the first link for automatic fallback. If the primary player does not respond within nine seconds, the link opens the standalone GitHub Pages version.
 
 [Run the player locally](player/README.md#run-locally) or [explore the arithmetic source](player/arithmetic.js).
 
