@@ -1,6 +1,6 @@
 # afa-evidential-metacognition-pleccative
 
-[Try the live Pleccative Expression Player](https://pleccative-four-operations.amusedgala3.chatgpt.site/). Enter `−4 + 8`, enable **Pause at the hub**, and choose where the remaining four units go when the signed value reaches zero.
+[Try the live Pleccative Expression Player](https://pleccative-four-operations.amusedgala3.chatgpt.site/) or [open the GitHub Pages backup](https://chidiokoene.github.io/afa-evidential-metacognition-pleccative/). Enter `−4 + 8`, enable **Pause at the hub**, and choose where the remaining four units go when the signed value reaches zero.
 
 [Run the player locally](player/README.md#run-locally) or [explore the arithmetic source](player/arithmetic.js).
 
