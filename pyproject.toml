@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Neurosymbolic metacognition: Subjective Logic (b,d,u), calibrated CUSUM, Walsh–Hadamard / Afa F2^n explorers, and Coupled ℝ≥0 ⋊ C₃ pleccative algebra"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "Chidi Okoene" }]
 dependencies = [
   "numpy>=1.24",
