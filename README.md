@@ -317,4 +317,4 @@ All tables above are reproduced by `python -m benchmarks.run_all` (committed und
 
 ## License
 
-MIT
+Code in this repository is licensed under the [Apache License 2.0](LICENSE). The accompanying manuscript and diagrams are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
